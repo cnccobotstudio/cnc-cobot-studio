@@ -47,10 +47,11 @@
 <body class="bg-industrial-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-industrial-cyan selection:text-industrial-950">
 
   <!-- CABECERA PRINCIPAL CON LOGO OFICIAL COBOT Y LÁSER TCP -->
-  <header class="bg-industrial-900 border-b border-industrial-700/60 px-3 sm:px-4 py-2.5 sm:py-3 sticky top-0 z-40 select-none shadow-lg">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-      <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer" onclick="switchNav('nav-cinematica')">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-industrial-800 border border-industrial-cyan/40 flex items-center justify-center p-1.5 shadow-[0_0_12px_rgba(0,229,255,0.2)] shrink-0">
+  <header class="bg-industrial-900 border-b border-industrial-700/60 px-2.5 sm:px-4 py-2 sm:py-3 sticky top-0 z-40 select-none shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <!-- LOGO Y TÍTULO -->
+      <div class="flex items-center space-x-2 sm:space-x-3 cursor-pointer" onclick="switchNav('nav-cinematica')">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-industrial-800 border border-industrial-cyan/40 flex items-center justify-center p-1 sm:p-1.5 shadow-[0_0_12px_rgba(0,229,255,0.2)] shrink-0">
           <svg viewBox="0 0 100 100" class="w-full h-full text-industrial-cyan">
             <circle cx="50" cy="80" r="12" fill="none" stroke="#00e5ff" stroke-width="4"/>
             <line x1="50" y1="80" x2="35" y2="50" stroke="#00e5ff" stroke-width="6" stroke-linecap="round"/>
@@ -63,43 +64,47 @@
           </svg>
         </div>
         <div>
-          <div class="flex items-center space-x-1.5 sm:space-x-2">
-            <span class="font-display font-bold text-sm sm:text-base md:text-lg tracking-wider text-white">CNC & COBOT STUDIO</span>
-            <span class="text-[9px] sm:text-[10px] font-mono bg-industrial-cyan/15 text-industrial-cyan border border-industrial-cyan/30 px-1 sm:px-1.5 py-0.5 rounded font-semibold">v6.3 PRO</span>
+          <div class="flex items-center space-x-1 sm:space-x-2">
+            <span class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-white">CNC & COBOT STUDIO</span>
+            <span class="text-[8px] sm:text-[10px] font-mono bg-industrial-cyan/15 text-industrial-cyan border border-industrial-cyan/30 px-1 sm:px-1.5 py-0.2 rounded font-semibold">v6.3 PRO</span>
           </div>
-          <p class="text-[10px] sm:text-[11px] text-slate-400">Universal Orchestrator · <span class="text-white font-medium">EagleCelest Core</span></p>
+          <p class="text-[9px] sm:text-[11px] text-slate-400">Universal Orchestrator · <span class="text-white font-medium">EagleCelest Core</span></p>
         </div>
       </div>
 
       <!-- BOTONES DE NAVEGACIÓN SUPERIOR -->
-      <nav class="flex items-center space-x-1 bg-industrial-950/80 p-1 rounded-xl border border-industrial-700/60 text-[11px] sm:text-xs overflow-x-auto max-w-full">
-        <button id="nav-btn-inicio" onclick="switchNav('nav-inicio')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap">Inicio & Proyectos</button>
-        <button id="nav-btn-cinematica" onclick="switchNav('nav-cinematica')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition whitespace-nowrap">Centro Cinemático 3D</button>
-        <button id="nav-btn-editor" onclick="switchNav('nav-editor')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap">Editor & Transpilador</button>
-        <button id="nav-btn-biblioteca" onclick="switchNav('nav-biblioteca')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap">Biblioteca & Retos</button>
+      <nav class="flex items-center space-x-1 bg-industrial-950/80 p-0.5 sm:p-1 rounded-xl border border-industrial-700/60 text-[10px] sm:text-xs overflow-x-auto max-w-full">
+        <button id="nav-btn-inicio" onclick="switchNav('nav-inicio')" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap">Inicio & Proyectos</button>
+        <button id="nav-btn-cinematica" onclick="switchNav('nav-cinematica')" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition whitespace-nowrap">Centro Cinemático 3D</button>
+        <button id="nav-btn-editor" onclick="switchNav('nav-editor')" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap">Editor & Transpilador</button>
+        <button id="nav-btn-biblioteca" onclick="switchNav('nav-biblioteca')" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap">Biblioteca & Retos</button>
       </nav>
 
-      <!-- XP, IDIOMA Y SELECTOR DUAL DE ROL -->
-      <div class="flex items-center space-x-1.5 sm:space-x-2.5 text-xs">
-        <div class="flex items-center space-x-1.5 bg-industrial-950/70 border border-industrial-amber/40 px-2 py-1 rounded-lg font-mono">
-          <i class="fa-solid fa-star text-industrial-amber text-xs"></i>
-          <span class="text-slate-300 text-[10px] sm:text-[11px]">XP:</span>
-          <span id="xp-counter" class="text-industrial-amber font-bold font-mono-numbers text-xs">350</span>
-          <button onclick="switchNav('nav-biblioteca')" class="ml-1 text-[8px] sm:text-[9px] bg-industrial-amber/20 hover:bg-industrial-amber/30 text-industrial-amber px-1.5 py-0.5 rounded border border-industrial-amber/30 transition uppercase font-bold whitespace-nowrap" id="lbl-xp-action">VER RETOS</button>
+      <!-- BARRA DE ACCIONES: XP COMPACTO (SÓLO ESTRELLA + CIFRA EN MÓVIL), IDIOMA Y ROL COMPLETO -->
+      <div class="flex items-center space-x-1 sm:space-x-2 text-xs">
+        <!-- BLOQUE XP: EN MÓVIL OCULTA "VER RETOS" Y DEJA SÓLO LA ESTRELLA Y XP PARA LIBERAR ESPACIO -->
+        <div onclick="switchNav('nav-biblioteca')" class="cursor-pointer flex items-center space-x-1 bg-industrial-950/80 border border-industrial-amber/40 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg font-mono hover:bg-industrial-800 transition">
+          <i class="fa-solid fa-star text-industrial-amber text-[10px] sm:text-xs"></i>
+          <span class="text-slate-400 text-[9px] sm:text-[11px] hidden sm:inline">XP:</span>
+          <span id="xp-counter" class="text-industrial-amber font-bold font-mono-numbers text-[11px] sm:text-xs">350</span>
+          <!-- Botón de retos visible sólo en pantallas medianas o grandes (sm:inline-block) -->
+          <button class="ml-1 text-[8px] sm:text-[9px] bg-industrial-amber/20 text-industrial-amber px-1.5 py-0.5 rounded border border-industrial-amber/30 uppercase font-bold whitespace-nowrap hidden sm:inline-block" id="lbl-xp-action">VER RETOS</button>
         </div>
 
-        <div class="flex items-center bg-industrial-950/80 border border-industrial-700 rounded-lg p-0.5 font-medium">
-          <button id="btn-es" onclick="setLanguage('es')" class="px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs">ES</button>
-          <button id="btn-en" onclick="setLanguage('en')" class="px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs">EN</button>
+        <!-- SELECTOR DE IDIOMA COMPACTO -->
+        <div class="flex items-center bg-industrial-950/80 border border-industrial-700 rounded-lg p-0.5 font-medium shrink-0">
+          <button id="btn-es" onclick="setLanguage('es')" class="px-1.5 sm:px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-[10px] sm:text-xs">ES</button>
+          <button id="btn-en" onclick="setLanguage('en')" class="px-1.5 sm:px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-[10px] sm:text-xs">EN</button>
         </div>
 
-        <div class="flex items-center bg-industrial-950/80 border border-industrial-700 rounded-xl p-0.5 text-xs font-semibold">
-          <button id="role-btn-student" onclick="setRole('student')" class="px-2 sm:px-2.5 py-1 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-500/40 flex items-center space-x-1.5 transition">
-            <i class="fa-solid fa-graduation-cap"></i>
+        <!-- SELECTOR DUAL DE ROL: AHORA AMBOS BOTONES CABEN CON HOLGURA TOTAL -->
+        <div class="flex items-center bg-industrial-950/80 border border-industrial-700 rounded-xl p-0.5 text-[10px] sm:text-xs font-semibold shrink-0">
+          <button id="role-btn-student" onclick="setRole('student')" class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-500/40 flex items-center space-x-1 transition">
+            <i class="fa-solid fa-graduation-cap text-[10px] sm:text-xs"></i>
             <span id="role-text-student" class="whitespace-nowrap">Estudiante (0€)</span>
           </button>
-          <button id="role-btn-pro" onclick="setRole('pro')" class="px-2 sm:px-2.5 py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1.5 transition">
-            <i class="fa-solid fa-industry"></i>
+          <button id="role-btn-pro" onclick="setRole('pro')" class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1 transition">
+            <i class="fa-solid fa-industry text-[10px] sm:text-xs"></i>
             <span id="role-text-pro" class="whitespace-nowrap">Taller Pro</span>
           </button>
         </div>
@@ -705,7 +710,7 @@ end</textarea>
     </div>
   </div>
 
-  <!-- MODAL DE DIPLOMA BILINGÜE (IMAGE_2) -->
+  <!-- MODAL DE DIPLOMA BILINGÜE -->
   <div id="modal-diploma" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-industrial-900 border-2 border-industrial-amber/60 rounded-3xl p-5 sm:p-7 max-w-lg w-full shadow-2xl relative">
       <div class="flex justify-between items-center pb-3 border-b border-industrial-700">
@@ -743,7 +748,7 @@ end</textarea>
       </div>
     </div>
   </div>
- <!-- JAVASCRIPT MAESTRO AUTOCONTENIDO (BILINGÜE ES/EN 100% INTEGRADO & CINEMÁTICA REACTIVA) -->
+  <!-- JAVASCRIPT MAESTRO AUTOCONTENIDO (BILINGÜE ES/EN 100% INTEGRADO & CINEMÁTICA REACTIVA) -->
   <script>
     const appState = {
       lang: 'es',
@@ -980,8 +985,8 @@ end</textarea>
         const btn = document.getElementById(btnId);
         if (btn) {
           btn.className = (k === navKey)
-            ? "px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition whitespace-nowrap"
-            : "px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap";
+            ? "px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition whitespace-nowrap"
+            : "px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-300 hover:text-white transition whitespace-nowrap";
         }
       });
     }
@@ -991,12 +996,12 @@ end</textarea>
       const btnStudent = document.getElementById('role-btn-student');
       const btnPro = document.getElementById('role-btn-pro');
       if (role === 'student') {
-        if (btnStudent) btnStudent.className = "px-2 sm:px-2.5 py-1 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-500/40 flex items-center space-x-1.5 transition";
-        if (btnPro) btnPro.className = "px-2 sm:px-2.5 py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1.5 transition";
+        if (btnStudent) btnStudent.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-500/40 flex items-center space-x-1 transition";
+        if (btnPro) btnPro.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1 transition";
         alert(appState.lang === 'es' ? "Modo Estudiante Activo: Acceso libre formativo con salvaguarda didáctica." : "Student Mode Active: Free educational access with didactic limits.");
       } else {
-        if (btnPro) btnPro.className = "px-2 sm:px-2.5 py-1 rounded-lg bg-industrial-amber/20 text-industrial-amber border border-industrial-amber/40 flex items-center space-x-1.5 transition font-bold";
-        if (btnStudent) btnStudent.className = "px-2 sm:px-2.5 py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1.5 transition";
+        if (btnPro) btnPro.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-industrial-amber/20 text-industrial-amber border border-industrial-amber/40 flex items-center space-x-1 transition font-bold";
+        if (btnStudent) btnStudent.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1 transition";
         alert(appState.lang === 'es' ? "Modo Taller Pro Activo: Desbloqueo industrial para celdas RTCP y telemetría de planta." : "Workshop Pro Mode Active: Industrial unlock for RTCP cells and plant telemetry.");
       }
     }
@@ -1260,11 +1265,11 @@ end</textarea>
       const bEn = document.getElementById('btn-en');
       if (bEs && bEn) {
         if (lang === 'es') {
-          bEs.className = "px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs";
-          bEn.className = "px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs";
+          bEs.className = "px-1.5 sm:px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-[10px] sm:text-xs";
+          bEn.className = "px-1.5 sm:px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-[10px] sm:text-xs";
         } else {
-          bEn.className = "px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs";
-          bEs.className = "px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs";
+          bEn.className = "px-1.5 sm:px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-[10px] sm:text-xs";
+          bEs.className = "px-1.5 sm:px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-[10px] sm:text-xs";
         }
       }
 
