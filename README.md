@@ -1,4 +1,4 @@
-# CNC & Cobot Studio v4.2 🦾⚙️
+# CNC & Cobot Studio v6.3 🦾⚙️
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Web App](https://img.shields.io/badge/Demo-Live%20Web%20App-emerald.svg)](https://cnccobotstudio.github.io/cnc-cobot-studio/)
