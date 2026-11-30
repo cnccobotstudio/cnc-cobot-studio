@@ -46,7 +46,7 @@
 </head>
 <body class="bg-industrial-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-industrial-cyan selection:text-industrial-950">
 
-  <!-- CABECERA PRINCIPAL CON LOGO OFICIAL COBOT Y LÁSER TCP -->
+  <!-- CABECERA PRINCIPAL CON LOGO OFICIAL COBOT Y LÁSER TCP RESTAURADO -->
   <header class="bg-industrial-900 border-b border-industrial-700/60 px-4 py-3 sticky top-0 z-40 select-none shadow-lg">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="switchNav('nav-cinematica')">
@@ -79,7 +79,7 @@
         <button id="nav-btn-biblioteca" onclick="switchNav('nav-biblioteca')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Biblioteca & Retos</button>
       </nav>
 
-      <!-- XP, IDIOMA Y ROL -->
+      <!-- XP, IDIOMA Y SELECTOR DUAL DE ROL (ESTUDIANTE / TALLER PRO) -->
       <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
         <div class="flex items-center space-x-1.5 bg-industrial-950/70 border border-industrial-amber/40 px-2.5 py-1 rounded-lg font-mono">
           <i class="fa-solid fa-star text-industrial-amber text-xs"></i>
@@ -93,9 +93,16 @@
           <button id="btn-en" onclick="setLanguage('en')" class="px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs">EN</button>
         </div>
 
-        <div class="flex items-center bg-blue-600/20 border border-blue-500/40 text-blue-300 px-2.5 py-1 rounded-lg text-xs font-semibold">
-          <i class="fa-solid fa-graduation-cap mr-1.5"></i>
-          <span id="role-badge-text">Estudiante (0€)</span>
+        <!-- SELECTOR DUAL DE ROL -->
+        <div class="flex items-center bg-industrial-950/80 border border-industrial-700 rounded-xl p-0.5 text-xs font-semibold">
+          <button id="role-btn-student" onclick="setRole('student')" class="px-2.5 py-1 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-500/40 flex items-center space-x-1.5 transition">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span id="role-text-student">Estudiante (0€)</span>
+          </button>
+          <button id="role-btn-pro" onclick="setRole('pro')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1.5 transition">
+            <i class="fa-solid fa-industry"></i>
+            <span id="role-text-pro">Taller Pro</span>
+          </button>
         </div>
       </div>
     </div>
@@ -649,8 +656,8 @@ end</textarea>
       <div class="bg-gradient-to-r from-industrial-900 via-industrial-850 to-industrial-900 border-2 border-industrial-amber/40 p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="text-xs font-mono text-industrial-amber font-bold uppercase"><i class="fa-solid fa-award mr-1"></i> Certificación Acreditada</span>
-          <h3 class="font-display font-bold text-lg text-white mt-1">Diploma Oficial en Cinemática CNC & Cobots Industriales</h3>
-          <p class="text-xs text-slate-300 mt-0.5">Se expide con fecha en tiempo real y hash criptográfico verificable firmado por EagleCelest.</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1" id="diploma-card-title">Diploma Oficial en Cinemática CNC & Cobots Industriales</h3>
+          <p class="text-xs text-slate-300 mt-0.5" id="diploma-card-desc">Se expide con fecha en tiempo real y hash criptográfico verificable firmado por EagleCelest.</p>
         </div>
         <button onclick="openDiplomaModal()" class="bg-industrial-amber hover:bg-yellow-400 text-industrial-950 font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 transition shadow-lg" id="btn-diploma">
           <i class="fa-solid fa-file-pdf"></i><span id="lbl-diploma-btn">Acreditar & Expedir Diploma</span>
@@ -696,30 +703,40 @@ end</textarea>
     </div>
   </div>
 
-  <!-- MODAL DE DIPLOMA -->
+  <!-- MODAL DE DIPLOMA BILINGÜE CON IDENTIFICADORES ASIGNADOS (IMAGE_2) -->
   <div id="modal-diploma" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-industrial-900 border-2 border-industrial-amber/60 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl relative">
       <div class="flex justify-between items-center pb-3 border-b border-industrial-700">
         <h3 class="font-display font-bold text-lg text-white flex items-center space-x-2">
-          <i class="fa-solid fa-award text-industrial-amber"></i><span>Expedición Oficial de Diploma</span>
+          <i class="fa-solid fa-award text-industrial-amber"></i>
+          <span id="modal-diploma-header-title">Expedición Oficial de Diploma</span>
         </h3>
         <button onclick="closeDiplomaModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="mt-4 space-y-4 text-xs">
         <div>
-          <label class="block text-slate-300 mb-1 font-semibold">Nombre y Apellidos del Alumno / Ingeniero:</label>
+          <label class="block text-slate-300 mb-1 font-semibold" id="lbl-diploma-input-name">Nombre y Apellidos del Alumno / Ingeniero:</label>
           <input type="text" id="diploma-student-name" placeholder="Ej: Carlos Morales Soto" class="w-full bg-industrial-950 border border-industrial-700 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-industrial-amber">
         </div>
         <div class="bg-industrial-950 p-3 rounded-xl border border-industrial-700/60 font-mono text-[11px] space-y-1">
-          <div class="flex justify-between text-slate-300"><span>Fecha de Emisión:</span><span id="diploma-preview-date" class="text-industrial-cyan">Calculando...</span></div>
-          <div class="flex justify-between text-slate-300"><span>Hash Criptográfico:</span><span id="diploma-preview-hash" class="text-industrial-amber">Generando...</span></div>
-          <div class="flex justify-between text-slate-300"><span>Acreditación:</span><span class="text-industrial-emerald">EagleCelest Core · ISO/TS 15066</span></div>
+          <div class="flex justify-between text-slate-300">
+            <span id="lbl-diploma-issue-date">Fecha de Emisión:</span>
+            <span id="diploma-preview-date" class="text-industrial-cyan">Calculando...</span>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span id="lbl-diploma-hash">Hash Criptográfico:</span>
+            <span id="diploma-preview-hash" class="text-industrial-amber">Generando...</span>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span id="lbl-diploma-accreditation">Acreditación:</span>
+            <span class="text-industrial-emerald">EagleCelest Core · ISO/TS 15066</span>
+          </div>
         </div>
         <div class="flex space-x-3 pt-2">
           <button onclick="printOfficialDiploma()" class="flex-1 bg-industrial-amber hover:bg-yellow-400 text-industrial-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center space-x-2 transition shadow">
-            <i class="fa-solid fa-print"></i><span>Generar e Imprimir Diploma</span>
+            <i class="fa-solid fa-print"></i><span id="btn-print-diploma-label">Generar e Imprimir Diploma</span>
           </button>
-          <button onclick="closeDiplomaModal()" class="px-4 py-2.5 bg-industrial-800 hover:bg-industrial-700 text-slate-300 rounded-xl transition">Cancelar</button>
+          <button onclick="closeDiplomaModal()" class="px-4 py-2.5 bg-industrial-800 hover:bg-industrial-700 text-slate-300 rounded-xl transition" id="btn-cancel-diploma-label">Cancelar</button>
         </div>
       </div>
     </div>
@@ -728,6 +745,7 @@ end</textarea>
   <script>
     const appState = {
       lang: 'es',
+      role: 'student',
       activeTab: 'nav-cinematica',
       simulating: false,
       simInterval: null,
@@ -811,7 +829,8 @@ end</textarea>
     const i18n = {
       es: {
         navInicio: "Inicio & Proyectos", navCinematica: "Centro Cinemático 3D", navEditor: "Editor & Transpilador", navBiblioteca: "Biblioteca & Retos",
-        roleStudent: "Estudiante (0€)", initBadge: "Entorno Formativo & Taller", initTitle: "Configuración de Proyectos CNC & Cobot",
+        roleStudentText: "Estudiante (0€)", roleProText: "Taller Pro",
+        initBadge: "Entorno Formativo & Taller", initTitle: "Configuración de Proyectos CNC & Cobot",
         initDesc: "Plataforma democratizada para el cálculo cinemático de robots colaborativos 6-DOF, transpilación de código G-code a scripts y simulación.",
         btnLaunchHub: "Abrir Centro Cinemático 3D →", cardC1T: "Cinemática Inversa Directa",
         cardC1D: "Simulación radial cartesiana (X, Y, Z) con control angular de articulaciones J1 a J6 y prevención de singularidades en muñeca.",
@@ -855,11 +874,27 @@ end</textarea>
         r4Title: "Reto 4: Sincronismo Torno M10/M11", r4Desc: "Control de amarre con confirmación de presostato.", lblXpAction: "VER RETOS",
         btnR1: "Abrir Reto →", btnR2: "Abrir Reto →", btnR3: "Abrir Reto →", btnR4: "Abrir Reto →",
         modalLblGoal: "// OBJETIVO DE APRENDIZAJE:", modalLblTask: "TAREA PRÁCTICA:",
-        btnModalAction: "Ir a Resolver en Simulador →", btnModalValidate: "✓ Validar Prueba & Sumar XP"
+        btnModalAction: "Ir a Resolver en Simulador →", btnModalValidate: "✓ Validar Prueba & Sumar XP",
+        modalDiplomaTitle: "Expedición Oficial de Diploma",
+        lblDiplomaInputName: "Nombre y Apellidos del Alumno / Ingeniero:",
+        placeholderDiplomaName: "Ej: Carlos Morales Soto",
+        lblDiplomaIssueDate: "Fecha de Emisión:",
+        lblDiplomaHash: "Hash Criptográfico:",
+        lblDiplomaAccreditation: "Acreditación:",
+        btnPrintDiploma: "Generar e Imprimir Diploma",
+        btnCancelDiploma: "Cancelar",
+        certTitle: "ACREDITACIÓN DE CAPACITACIÓN INDUSTRIAL",
+        certSub: "Certifica con distinción el aprovechamiento técnico de:",
+        certDefaultStudent: "Técnico Especialista en Automatización",
+        certBody: "Por haber completado con éxito la capacitación en cinemática 6-DOF, compensación TCP y transpilación G-Code.",
+        certDateLabel: "FECHA:",
+        certHashLabel: "HASH:",
+        certEndorsedLabel: "AVALADO POR:"
       },
       en: {
         navInicio: "Home & Projects", navCinematica: "3D Kinematics Center", navEditor: "Editor & Transpiler", navBiblioteca: "Library & Challenges",
-        roleStudent: "Student ($0)", initBadge: "Educational & Workshop Suite", initTitle: "CNC & Cobot Project Orchestrator",
+        roleStudentText: "Student ($0)", roleProText: "Workshop Pro",
+        initBadge: "Educational & Workshop Suite", initTitle: "CNC & Cobot Project Orchestrator",
         initDesc: "Democratized platform for 6-DOF cobot kinematics, G-code transpiling and workshop simulation.",
         btnLaunchHub: "Launch 3D Kinematics Center →", cardC1T: "Direct Inverse Kinematics",
         cardC1D: "Cartesian radial simulation (X, Y, Z) with joint angle control J1 to J6 and wrist singularity prevention.",
@@ -903,7 +938,22 @@ end</textarea>
         r4Title: "Challenge 4: CNC Lathe M10/M11 Interlock", r4Desc: "Digital chuck clamping confirmation with pressure switch.", lblXpAction: "VIEW CHALLENGES",
         btnR1: "Open Challenge →", btnR2: "Open Challenge →", btnR3: "Open Challenge →", btnR4: "Open Challenge →",
         modalLblGoal: "// LEARNING OBJECTIVE:", modalLblTask: "PRACTICAL TASK:",
-        btnModalAction: "Solve in Simulator →", btnModalValidate: "✓ Validate & Claim XP"
+        btnModalAction: "Solve in Simulator →", btnModalValidate: "✓ Validate & Claim XP",
+        modalDiplomaTitle: "Official Certificate Issuance",
+        lblDiplomaInputName: "Student / Engineer Full Name:",
+        placeholderDiplomaName: "e.g. John Doe / Senior Technician",
+        lblDiplomaIssueDate: "Issue Date:",
+        lblDiplomaHash: "Cryptographic Hash:",
+        lblDiplomaAccreditation: "Accreditation:",
+        btnPrintDiploma: "Generate & Print Certificate",
+        btnCancelDiploma: "Cancel",
+        certTitle: "INDUSTRIAL TRAINING ACCREDITATION",
+        certSub: "Certifies with distinction the technical proficiency of:",
+        certDefaultStudent: "Automation & Robotics Specialist",
+        certBody: "For successfully completing training in 6-DOF kinematics, TCP offset compensation, and G-Code transpilation.",
+        certDateLabel: "DATE:",
+        certHashLabel: "HASH:",
+        certEndorsedLabel: "ENDORSED BY:"
       }
     };
 
@@ -924,6 +974,21 @@ end</textarea>
             : "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
         }
       });
+    }
+
+    function setRole(role) {
+      appState.role = role;
+      const btnStudent = document.getElementById('role-btn-student');
+      const btnPro = document.getElementById('role-btn-pro');
+      if (role === 'student') {
+        if (btnStudent) btnStudent.className = "px-2.5 py-1 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-500/40 flex items-center space-x-1.5 transition";
+        if (btnPro) btnPro.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1.5 transition";
+        alert(appState.lang === 'es' ? "Modo Estudiante Activo: Acceso libre formativo con salvaguarda didáctica." : "Student Mode Active: Free educational access with didactic limits.");
+      } else {
+        if (btnPro) btnPro.className = "px-2.5 py-1 rounded-lg bg-industrial-amber/20 text-industrial-amber border border-industrial-amber/40 flex items-center space-x-1.5 transition font-bold";
+        if (btnStudent) btnStudent.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white flex items-center space-x-1.5 transition";
+        alert(appState.lang === 'es' ? "Modo Taller Pro Activo: Desbloqueo industrial para celdas RTCP y telemetría de planta." : "Workshop Pro Mode Active: Industrial unlock for RTCP cells and plant telemetry.");
+      }
     }
 
     function selectDatum(datum) {
@@ -1196,38 +1261,49 @@ end</textarea>
       const t = i18n[lang];
       const map = {
         'nav-btn-inicio': t.navInicio, 'nav-btn-cinematica': t.navCinematica, 'nav-btn-editor': t.navEditor,
-        'nav-btn-biblioteca': t.navBiblioteca, 'role-badge-text': t.roleStudent, 'lbl-xp-action': t.lblXpAction,
-        'init-badge': t.initBadge, 'init-title': t.initTitle, 'init-desc': t.initDesc, 'btn-launch-hub': t.btnLaunchHub,
-        'card-c1-t': t.cardC1T, 'card-c1-d': t.cardC1D, 'card-c2-t': t.cardC2T, 'card-c2-d': t.cardC2D,
-        'card-c3-t': t.cardC3T, 'card-c3-d': t.cardC3D, 'sec-ident': t.secIdent, 'lbl-autosave': t.lblAutosave,
-        'lbl-filename': t.lblFilename, 'btn-export-txt': t.btnExportTxt, 'sec-datum': t.secDatum, 'lbl-calibrated': t.lblCalibrated,
-        'g54-sub': t.g54Sub, 'g55-sub': t.g55Sub, 'base-sub': t.baseSub, 'sec-hw': t.secHw, 'lbl-payload': t.lblPayload,
-        'lbl-wrist': t.lblWrist, 'lbl-singularity': t.lblSingularity, 'lbl-spindle': t.lblSpindle, 'lbl-power': t.lblPower,
+        'nav-btn-biblioteca': t.navBiblioteca, 'role-text-student': t.roleStudentText, 'role-text-pro': t.roleProText,
+        'lbl-xp-action': t.lblXpAction, 'init-badge': t.initBadge, 'init-title': t.initTitle, 'init-desc': t.initDesc,
+        'btn-launch-hub': t.btnLaunchHub, 'card-c1-t': t.cardC1T, 'card-c1-d': t.cardC1D, 'card-c2-t': t.cardC2T,
+        'card-c2-d': t.cardC2D, 'card-c3-t': t.cardC3T, 'card-c3-d': t.cardC3D, 'sec-ident': t.secIdent,
+        'lbl-autosave': t.lblAutosave, 'lbl-filename': t.lblFilename, 'btn-export-txt': t.btnExportTxt,
+        'sec-datum': t.secDatum, 'lbl-calibrated': t.lblCalibrated, 'g54-sub': t.g54Sub, 'g55-sub': t.g55Sub,
+        'base-sub': t.baseSub, 'sec-hw': t.secHw, 'lbl-payload': t.lblPayload, 'lbl-wrist': t.lblWrist,
+        'lbl-singularity': t.lblSingularity, 'lbl-spindle': t.lblSpindle, 'lbl-power': t.lblPower,
         'lbl-control': t.lblControl, 'lbl-turret': t.lblTurret, 'lbl-gripper': t.lblGripper, 'lbl-safety': t.lblSafety,
-        'lbl-test-audit': t.lblTestAudit, 'lbl-dro-j5': t.lblDroJ5, 'lbl-jog-axis': t.lblJogAxis, 'sec-operation': t.secOperation,
-        'op-title': t.opTitle, 'op-sub': t.opSub, 'ed-title': t.edTitle, 'ed-sub': t.edSub, 'btn-transpile-now': t.btnTranspileNow,
-        'ed-in-header': t.edInHeader, 'ed-out-header': t.edOutHeader, 'bib-badge': t.bibBadge, 'bib-title': t.bibTitle,
-        'bib-desc': t.bibDesc, 'bib-xp-label': t.bibXpLabel, 'lbl-diploma-btn': t.lblDiplomaBtn,
-        'badge-master-lesson': t.badgeMasterLesson,
-        'xyz-main-title': t.xyzMainTitle, 'xyz-main-sub': t.xyzMainSub,
-        'xyz-base-title': t.xyzBaseTitle, 'xyz-base-tag': t.xyzBaseTag, 'xyz-base-desc': t.xyzBaseDesc,
-        'xyz-base-x-text': t.xyzBaseX, 'xyz-base-y-text': t.xyzBaseY, 'xyz-base-z-text': t.xyzBaseZ, 'xyz-base-tip': t.xyzBaseTip,
+        'lbl-test-audit': t.lblTestAudit, 'lbl-dro-j5': t.lblDroJ5, 'lbl-jog-axis': t.lblJogAxis,
+        'sec-operation': t.secOperation, 'op-title': t.opTitle, 'op-sub': t.opSub, 'ed-title': t.edTitle,
+        'ed-sub': t.edSub, 'btn-transpile-now': t.btnTranspileNow, 'ed-in-header': t.edInHeader,
+        'ed-out-header': t.edOutHeader, 'bib-badge': t.bibBadge, 'bib-title': t.bibTitle, 'bib-desc': t.bibDesc,
+        'bib-xp-label': t.bibXpLabel, 'lbl-diploma-btn': t.lblDiplomaBtn, 'badge-master-lesson': t.badgeMasterLesson,
+        'xyz-main-title': t.xyzMainTitle, 'xyz-main-sub': t.xyzMainSub, 'xyz-base-title': t.xyzBaseTitle,
+        'xyz-base-tag': t.xyzBaseTag, 'xyz-base-desc': t.xyzBaseDesc, 'xyz-base-x-text': t.xyzBaseX,
+        'xyz-base-y-text': t.xyzBaseY, 'xyz-base-z-text': t.xyzBaseZ, 'xyz-base-tip': t.xyzBaseTip,
         'xyz-tool-title': t.xyzToolTitle, 'xyz-tool-tag': t.xyzToolTag, 'xyz-tool-desc': t.xyzToolDesc,
-        'xyz-tool-z-text': t.xyzToolZ, 'xyz-tool-x-text': t.xyzToolX, 'xyz-tool-y-text': t.xyzToolY, 'xyz-tool-tip': t.xyzToolTip,
-        'bib-c1-title': t.bibC1Title, 'bib-c1-desc': t.bibC1Desc, 'bib-c2-title': t.bibC2Title, 'bib-c2-desc': t.bibC2Desc,
-        'bib-c3-title': t.bibC3Title, 'bib-c3-desc': t.bibC3Desc, 'bib-ch-header': t.bibChHeader,
-        'r1-title': t.r1Title, 'r1-desc': t.r1Desc, 'btn-r1': t.btnR1,
-        'r2-title': t.r2Title, 'r2-desc': t.r2Desc, 'btn-r2': t.btnR2,
-        'r3-title': t.r3Title, 'r3-desc': t.r3Desc, 'btn-r3': t.btnR3,
-        'r4-title': t.r4Title, 'r4-desc': t.r4Desc, 'btn-r4': t.btnR4,
+        'xyz-tool-z-text': t.xyzToolZ, 'xyz-tool-x-text': t.xyzToolX, 'xyz-tool-y-text': t.xyzToolY,
+        'xyz-tool-tip': t.xyzToolTip, 'bib-c1-title': t.bibC1Title, 'bib-c1-desc': t.bibC1Desc,
+        'bib-c2-title': t.bibC2Title, 'bib-c2-desc': t.bibC2Desc, 'bib-c3-title': t.bibC3Title,
+        'bib-c3-desc': t.bibC3Desc, 'bib-ch-header': t.bibChHeader, 'r1-title': t.r1Title, 'r1-desc': t.r1Desc,
+        'btn-r1': t.btnR1, 'r2-title': t.r2Title, 'r2-desc': t.r2Desc, 'btn-r2': t.btnR2, 'r3-title': t.r3Title,
+        'r3-desc': t.r3Desc, 'btn-r3': t.btnR3, 'r4-title': t.r4Title, 'r4-desc': t.r4Desc, 'btn-r4': t.btnR4,
         'modal-lbl-learning-goal': t.modalLblGoal, 'modal-lbl-task-prefix': t.modalLblTask,
-        'modal-ch-btn-action': t.btnModalAction, 'btn-ch-validate': t.btnModalValidate
+        'modal-ch-btn-action': t.btnModalAction, 'btn-ch-validate': t.btnModalValidate,
+        'modal-diploma-header-title': t.modalDiplomaTitle,
+        'lbl-diploma-input-name': t.lblDiplomaInputName,
+        'lbl-diploma-issue-date': t.lblDiplomaIssueDate,
+        'lbl-diploma-hash': t.lblDiplomaHash,
+        'lbl-diploma-accreditation': t.lblDiplomaAccreditation,
+        'btn-print-diploma-label': t.btnPrintDiploma,
+        'btn-cancel-diploma-label': t.btnCancelDiploma
       };
 
       for (const [id, val] of Object.entries(map)) {
         const el = document.getElementById(id);
         if (el) el.innerText = val;
       }
+
+      const inputName = document.getElementById('diploma-student-name');
+      if (inputName) inputName.placeholder = t.placeholderDiplomaName;
+
       const simLabel = document.getElementById('btn-sim-label');
       if (simLabel) simLabel.innerText = appState.simulating ? t.btnSimStop : t.btnSimPlay;
 
@@ -1247,22 +1323,23 @@ end</textarea>
     }
 
     function printOfficialDiploma() {
-      const studentName = document.getElementById('diploma-student-name').value.trim() || 'Técnico Especialista en Automatización';
+      const t = i18n[appState.lang];
+      const studentName = document.getElementById('diploma-student-name').value.trim() || t.certDefaultStudent;
       const dateText = document.getElementById('diploma-preview-date').innerText;
       const hashText = document.getElementById('diploma-preview-hash').innerText;
       closeDiplomaModal();
       const certWindow = window.open('', '_blank');
       certWindow.document.write(`
-        <!DOCTYPE html><html><head><title>Diploma Oficial CNC & Cobot Studio</title>
+        <!DOCTYPE html><html><head><title>${t.certTitle} - CNC & Cobot Studio</title>
         <style>body{font-family:sans-serif;background:#070e1d;color:#fff;padding:40px;text-align:center;}
         .box{border:6px double #f59e0b;padding:50px;border-radius:16px;background:#0c1322;max-width:800px;margin:0 auto;}
         h1{font-size:32px;color:#00e5ff;margin-bottom:5px;}h2{font-size:16px;color:#f59e0b;text-transform:uppercase;}
         .student{font-size:26px;font-weight:bold;margin:25px 0;border-bottom:2px solid #00e5ff;padding-bottom:10px;display:inline-block;}
         .meta{margin-top:35px;border-top:1px solid #1e2c4a;padding-top:15px;display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;font-family:monospace;}
-        </style></head><body><div class="box"><h2>ACREDITACIÓN DE CAPACITACIÓN INDUSTRIAL</h2><h1>CNC & COBOT STUDIO v6.3</h1>
-        <p>Certifica con distinción el aprovechamiento técnico de:</p><div class="student">${studentName}</div>
-        <p>Por haber completado con éxito la capacitación en cinemática 6-DOF, compensación TCP y transpilación G-Code.</p>
-        <div class="meta"><span>FECHA: ${dateText}</span><span>HASH: ${hashText}</span><span>AVALADO POR: EagleCelest Core</span></div></div>
+        </style></head><body><div class="box"><h2>${t.certTitle}</h2><h1>CNC & COBOT STUDIO v6.3</h1>
+        <p>${t.certSub}</p><div class="student">${studentName}</div>
+        <p>${t.certBody}</p>
+        <div class="meta"><span>${t.certDateLabel} ${dateText}</span><span>${t.certHashLabel} ${hashText}</span><span>${t.certEndorsedLabel} EagleCelest Core</span></div></div>
         <script>window.print();<\/script></body></html>
       `);
       certWindow.document.close();
