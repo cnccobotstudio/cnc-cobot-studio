@@ -508,7 +508,7 @@ end</textarea>
         </div>
       </div>
 
-      <!-- NUEVA SECCIÓN DIDÁCTICA FUNDAMENTAL: EJES CARTESIANOS X, Y, Z (BASE VS HERRAMIENTA) -->
+      <!-- SECCIÓN DIDÁCTICA FUNDAMENTAL: EJES CARTESIANOS X, Y, Z (BASE VS HERRAMIENTA) -->
       <div class="bg-gradient-to-br from-industrial-900/90 to-industrial-850 border-2 border-industrial-cyan/40 p-5 rounded-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-industrial-700/60 pb-3">
           <div class="flex items-center space-x-2">
@@ -520,7 +520,7 @@ end</textarea>
               <p class="text-[11px] text-slate-400" id="xyz-main-sub">La regla de oro de la robótica: el origen y la dirección de los ejes cambian radicalmente según el marco de referencia activo.</p>
             </div>
           </div>
-          <span class="text-[10px] font-mono bg-blue-600/30 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded font-semibold uppercase">LECCIÓN MAESTRA</span>
+          <span class="text-[10px] font-mono bg-blue-600/30 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded font-semibold uppercase" id="badge-master-lesson">LECCIÓN MAESTRA</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -528,20 +528,20 @@ end</textarea>
           <div class="bg-industrial-950 p-4 rounded-xl border border-industrial-700/80 space-y-2">
             <div class="flex items-center justify-between">
               <span class="font-bold text-industrial-cyan flex items-center space-x-1.5 text-sm">
-                <i class="fa-solid fa-cube"></i><span id="xyz-base-title">1. Sistema Base (Mundo / Frame Robot)</span>
+                <i class="fa-solid fa-cube"></i><span id="xyz-base-title">1. Sistema Base (Mundo / Robot Frame)</span>
               </span>
-              <span class="text-[10px] font-mono text-slate-400 uppercase">ANCLADO AL SUELO</span>
+              <span class="text-[10px] font-mono text-slate-400 uppercase" id="xyz-base-tag">ANCLADO AL SUELO</span>
             </div>
             <p class="text-slate-300 leading-relaxed text-[11px]" id="xyz-base-desc">
               Los ejes están fijados permanentemente en la peana física del robot. No importa cómo esté doblado o inclinado el brazo, las direcciones son universales:
             </p>
             <ul class="font-mono text-[11px] space-y-1.5 text-slate-300 bg-industrial-900/60 p-2.5 rounded-lg border border-industrial-700/50">
-              <li><strong class="text-industrial-cyan">+X (Base):</strong> Hacia el frente del robot / taller.</li>
-              <li><strong class="text-industrial-cyan">+Y (Base):</strong> Hacia la izquierda de la peana.</li>
-              <li><strong class="text-industrial-emerald">+Z (Base):</strong> <span class="text-white">SIEMPRE VERTICAL HACIA EL TECHO</span>, perpendicular al suelo del taller.</li>
+              <li><strong class="text-industrial-cyan">+X (Base):</strong> <span id="xyz-base-x-text">Hacia el frente del robot / taller.</span></li>
+              <li><strong class="text-industrial-cyan">+Y (Base):</strong> <span id="xyz-base-y-text">Hacia la izquierda de la peana.</span></li>
+              <li><strong class="text-industrial-emerald">+Z (Base):</strong> <span class="text-white" id="xyz-base-z-text">SIEMPRE VERTICAL HACIA EL TECHO, perpendicular al suelo del taller.</span></li>
             </ul>
             <div class="text-[10px] text-slate-400 italic bg-industrial-800/40 p-2 rounded">
-              💡 <em>Uso típico: Aproximaciones generales de seguridad y transferencias largas entre mesas.</em>
+              💡 <span id="xyz-base-tip"><em>Uso típico: Aproximaciones generales de seguridad y transferencias largas entre mesas.</em></span>
             </div>
           </div>
 
@@ -551,18 +551,18 @@ end</textarea>
               <span class="font-bold text-industrial-emerald flex items-center space-x-1.5 text-sm">
                 <i class="fa-solid fa-crosshairs"></i><span id="xyz-tool-title">2. Sistema Herramienta (TCP / Tool Frame)</span>
               </span>
-              <span class="text-[10px] font-mono text-industrial-emerald uppercase">SOLIDARIO A LA PUNTA</span>
+              <span class="text-[10px] font-mono text-industrial-emerald uppercase" id="xyz-tool-tag">SOLIDARIO A LA PUNTA</span>
             </div>
             <p class="text-slate-300 leading-relaxed text-[11px]" id="xyz-tool-desc">
               Los ejes viajan y giran solidarios con la fresa o pinza. Es el sistema vital para mecanizado y taladrado en planos oblicuos:
             </p>
             <ul class="font-mono text-[11px] space-y-1.5 text-slate-300 bg-industrial-900/60 p-2.5 rounded-lg border border-industrial-700/50">
-              <li><strong class="text-industrial-emerald">+Z (Tool):</strong> <span class="text-white">DIRECCIÓN DE CORTE / TALADRO</span> (avance directo de la herramienta, aunque esté inclinada a 45°).</li>
-              <li><strong class="text-industrial-emerald">+X (Tool):</strong> Perpendicular al filo principal de corte.</li>
-              <li><strong class="text-industrial-emerald">+Y (Tool):</strong> Plano transversal de la pinza / cabezal.</li>
+              <li><strong class="text-industrial-emerald">+Z (Tool):</strong> <span class="text-white" id="xyz-tool-z-text">DIRECCIÓN DE CORTE / TALADRO (avance directo de la herramienta, aunque esté inclinada a 45°).</span></li>
+              <li><strong class="text-industrial-emerald">+X (Tool):</strong> <span id="xyz-tool-x-text">Perpendicular al filo principal de corte.</span></li>
+              <li><strong class="text-industrial-emerald">+Y (Tool):</strong> <span id="xyz-tool-y-text">Plano transversal de la pinza / cabezal.</span></li>
             </ul>
             <div class="text-[10px] text-slate-400 italic bg-industrial-800/40 p-2 rounded">
-              💡 <em>Uso típico: Profundidad de penetración de fresa (Z negativo en pieza) y orientación fina en mordazas.</em>
+              💡 <span id="xyz-tool-tip"><em>Uso típico: Profundidad de penetración de fresa (Z negativo en pieza) y orientación fina en mordazas.</em></span>
             </div>
           </div>
         </div>
@@ -677,10 +677,10 @@ end</textarea>
         </div>
 
         <div class="bg-industrial-950 p-4 rounded-xl border border-industrial-700/80 space-y-2">
-          <span class="text-industrial-cyan font-bold block font-mono text-[11px]">// OBJETIVO DE APRENDIZAJE:</span>
+          <span class="text-industrial-cyan font-bold block font-mono text-[11px]" id="modal-lbl-learning-goal">// OBJETIVO DE APRENDIZAJE:</span>
           <p id="modal-ch-goal" class="text-slate-300 font-mono text-[11px] leading-relaxed">Objetivo a lograr en el simulador cinemático.</p>
           <div class="pt-2 border-t border-industrial-800 text-[11px] font-mono text-slate-400">
-            <span>TAREA PRÁCTICA:</span> <span id="modal-ch-task" class="text-white font-semibold">Instrucción paso a paso.</span>
+            <span id="modal-lbl-task-prefix">TAREA PRÁCTICA:</span> <span id="modal-ch-task" class="text-white font-semibold">Instrucción paso a paso.</span>
           </div>
         </div>
 
@@ -724,7 +724,7 @@ end</textarea>
       </div>
     </div>
   </div>
-  <!-- JAVASCRIPT MAESTRO AUTOCONTENIDO (BILINGÜE, RETOS MODALES & CINEMÁTICA REACTIVA) -->
+  <!-- JAVASCRIPT MAESTRO AUTOCONTENIDO (BILINGÜE ES/EN 100% INTEGRADO & CINEMÁTICA REACTIVA) -->
   <script>
     const appState = {
       lang: 'es',
@@ -743,7 +743,8 @@ end</textarea>
 
     const challengeData = {
       1: {
-        tag: "RETO 01 // CALIBRACIÓN",
+        tagEs: "RETO 01 // CALIBRACIÓN",
+        tagEn: "CHALLENGE 01 // CALIBRATION",
         xp: 75,
         badgeId: "badge-r1",
         titleEs: "Reto 1: Calibración TCP de 4 Puntos",
@@ -758,7 +759,8 @@ end</textarea>
         actionFn: () => { selectDatum('G54'); }
       },
       2: {
-        tag: "RETO 02 // SEGURIDAD ROBÓTICA",
+        tagEs: "RETO 02 // SEGURIDAD ROBÓTICA",
+        tagEn: "CHALLENGE 02 // ROBOT SAFETY",
         xp: 100,
         badgeId: "badge-r2",
         titleEs: "Reto 2: Evasión de Singularidad en Muñeca J5",
@@ -773,7 +775,8 @@ end</textarea>
         actionFn: () => { testSingularityJ5(); }
       },
       3: {
-        tag: "RETO 03 // INTERPOLACIÓN URSCRIPT",
+        tagEs: "RETO 03 // INTERPOLACIÓN URSCRIPT",
+        tagEn: "CHALLENGE 03 // URSCRIPT INTERPOLATION",
         xp: 75,
         badgeId: "badge-r3",
         titleEs: "Reto 3: Mapeo de Parámetros Circulares movec",
@@ -788,7 +791,8 @@ end</textarea>
         actionFn: () => { transpileGCodeToURScript(); }
       },
       4: {
-        tag: "RETO 04 // AUTOMATIZACIÓN DE CELDA",
+        tagEs: "RETO 04 // AUTOMATIZACIÓN DE CELDA",
+        tagEn: "CHALLENGE 04 // CELL AUTOMATION",
         xp: 100,
         badgeId: "badge-r4",
         titleEs: "Reto 4: Sincronismo e Interlock Torno CNC M10/M11",
@@ -825,12 +829,23 @@ end</textarea>
         btnTranspileNow: "Transpilar a URScript Ahora", edInHeader: "</> G-CODE ISO 6983 ENTRADA [MM]", edOutHeader: "</> URSCRIPT UNIVERSAL ROBOTS SALIDA [M]",
         bibBadge: "Academia Didáctica", bibTitle: "Biblioteca Técnica & Retos de Taller", bibDesc: "Supera los 4 retos para acumular 500 XP y expedir tu Certificado Oficial acreditativo.",
         bibXpLabel: "XP para Diploma:", lblDiplomaBtn: "Acreditar & Expedir Diploma",
+        badgeMasterLesson: "LECCIÓN MAESTRA",
         xyzMainTitle: "Ejes Cartesianos X, Y, Z: Sistema Base (Mundo) vs Sistema Herramienta (TCP)",
         xyzMainSub: "La regla de oro de la robótica: el origen y la dirección de los ejes cambian radicalmente según el marco de referencia activo.",
-        xyzBaseTitle: "1. Sistema Base (Mundo / Frame Robot)",
+        xyzBaseTitle: "1. Sistema Base (Mundo / Robot Frame)",
+        xyzBaseTag: "ANCLADO AL SUELO",
         xyzBaseDesc: "Los ejes están fijados permanentemente en la peana física del robot. No importa cómo esté doblado o inclinado el brazo, las direcciones son universales:",
+        xyzBaseX: "Hacia el frente del robot / taller.",
+        xyzBaseY: "Hacia la izquierda de la peana.",
+        xyzBaseZ: "SIEMPRE VERTICAL HACIA EL TECHO, perpendicular al suelo del taller.",
+        xyzBaseTip: "Uso típico: Aproximaciones generales de seguridad y transferencias largas entre mesas.",
         xyzToolTitle: "2. Sistema Herramienta (TCP / Tool Frame)",
+        xyzToolTag: "SOLIDARIO A LA PUNTA",
         xyzToolDesc: "Los ejes viajan y giran solidarios con la fresa o pinza. Es el sistema vital para mecanizado y taladrado en planos oblicuos:",
+        xyzToolZ: "DIRECCIÓN DE CORTE / TALADRO (avance directo de la herramienta, aunque esté inclinada a 45°).",
+        xyzToolX: "Perpendicular al filo principal de corte.",
+        xyzToolY: "Plano transversal de la pinza / cabezal.",
+        xyzToolTip: "Uso típico: Profundidad de penetración de fresa (Z negativo en pieza) y orientación fina en mordazas.",
         bibC1Title: "1. TCP (Tool Center Point)", bibC1Desc: "Punto de acción exacto de la fresa o pinza. Permite rotaciones puras sobre el punto de contacto.",
         bibC2Title: "2. Coordenadas Base vs WCS", bibC2Desc: "La base es el marco absoluto fijado a la peana del cobot. El Datum WCS (G54) traslada el origen a la mordaza.",
         bibC3Title: "3. Interpolación MoveJ vs MoveL vs MoveC", bibC3Desc: "MoveJ optimiza curva libre. MoveL traza rectas exactas. MoveC calcula arcos circulares con dos poses.",
@@ -838,6 +853,8 @@ end</textarea>
         r2Title: "Reto 2: Evasión Singularidad J5", r2Desc: "Evita la pérdida de grado de libertad en muñeca.",
         r3Title: "Reto 3: Parámetros movec", r3Desc: "Configuración obligatoria de pose_via y pose_to.",
         r4Title: "Reto 4: Sincronismo Torno M10/M11", r4Desc: "Control de amarre con confirmación de presostato.", lblXpAction: "VER RETOS",
+        btnR1: "Abrir Reto →", btnR2: "Abrir Reto →", btnR3: "Abrir Reto →", btnR4: "Abrir Reto →",
+        modalLblGoal: "// OBJETIVO DE APRENDIZAJE:", modalLblTask: "TAREA PRÁCTICA:",
         btnModalAction: "Ir a Resolver en Simulador →", btnModalValidate: "✓ Validar Prueba & Sumar XP"
       },
       en: {
@@ -860,12 +877,23 @@ end</textarea>
         btnTranspileNow: "Transpile to URScript Now", edInHeader: "</> SOURCE ISO G-CODE [MM]", edOutHeader: "</> OUTPUT URSCRIPT [METERS]",
         bibBadge: "Educational Academy", bibTitle: "Technical Library & Workshop Challenges", bibDesc: "Complete all 4 challenges to earn 500 XP and unlock your Official Accredited Certificate.",
         bibXpLabel: "XP for Diploma:", lblDiplomaBtn: "Claim & Issue Diploma",
+        badgeMasterLesson: "MASTER LESSON",
         xyzMainTitle: "Cartesian Axes X, Y, Z: Base System (World) vs Tool System (TCP)",
         xyzMainSub: "The golden rule of robotics: axis origin and directions radically change depending on active reference frame.",
         xyzBaseTitle: "1. Base System (World / Robot Frame)",
+        xyzBaseTag: "GROUND FIXED",
         xyzBaseDesc: "Axes are permanently fixed to robot ground pedestal. Regardless of how the arm bends, spatial directions are universal:",
+        xyzBaseX: "Towards front of robot / workshop floor.",
+        xyzBaseY: "Towards left of robot pedestal.",
+        xyzBaseZ: "ALWAYS VERTICAL TOWARDS CEILING, perpendicular to workshop floor.",
+        xyzBaseTip: "Typical use: General safety approach moves and long-distance transfers between tables.",
         xyzToolTitle: "2. Tool System (TCP / Tool Frame)",
+        xyzToolTag: "SOLIDARY TO TIP",
         xyzToolDesc: "Axes travel and rotate solidary with spindle or gripper. Essential frame for angled machining and drilling routines:",
+        xyzToolZ: "CUTTING / DRILLING DIRECTION (straight tool feed advance, even when tilted at 45°).",
+        xyzToolX: "Perpendicular to main cutting edge.",
+        xyzToolY: "Transverse plane of gripper / tool spindle.",
+        xyzToolTip: "Typical use: Mill plunge depth (negative Z into part) and fine orientation in chuck jaws.",
         bibC1Title: "1. TCP (Tool Center Point)", bibC1Desc: "Exact tool action point. Allows pure orientation rotations without drifting.",
         bibC2Title: "2. Base vs WCS Coordinates", bibC2Desc: "Base is absolute frame anchored to pedestal. Datum WCS (G54) shifts origin to workpiece.",
         bibC3Title: "3. Interpolation MoveJ vs MoveL vs MoveC", bibC3Desc: "MoveJ optimizes free curve. MoveL enforces strict millimeter line. MoveC drives circular arcs with 2 poses.",
@@ -873,6 +901,8 @@ end</textarea>
         r2Title: "Challenge 2: J5 Singularity Avoidance", r2Desc: "Prevent collinear wrist lock and infinite angular velocity.",
         r3Title: "Challenge 3: movec Arc Parameters", r3Desc: "Mandatory setup of pose_via and pose_to waypoints.",
         r4Title: "Challenge 4: CNC Lathe M10/M11 Interlock", r4Desc: "Digital chuck clamping confirmation with pressure switch.", lblXpAction: "VIEW CHALLENGES",
+        btnR1: "Open Challenge →", btnR2: "Open Challenge →", btnR3: "Open Challenge →", btnR4: "Open Challenge →",
+        modalLblGoal: "// LEARNING OBJECTIVE:", modalLblTask: "PRACTICAL TASK:",
         btnModalAction: "Solve in Simulator →", btnModalValidate: "✓ Validate & Claim XP"
       }
     };
@@ -1044,11 +1074,11 @@ end</textarea>
       if (alertActive) {
         if (banner) banner.classList.remove('hidden');
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-500 animate-ping";
-        if (statusText) statusText.innerText = "CINEMÁTICA EN CONDICIÓN CRÍTICA // ALERTA";
+        if (statusText) statusText.innerText = (appState.lang === 'es' ? "CINEMÁTICA EN CONDICIÓN CRÍTICA // ALERTA" : "KINEMATICS UNDER CRITICAL ALERT");
       } else {
         if (banner) banner.classList.add('hidden');
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-industrial-emerald animate-pulse";
-        if (statusText) statusText.innerText = "CINEMÁTICA COBOT // VISOR RADIAL";
+        if (statusText) statusText.innerText = (appState.lang === 'es' ? "CINEMÁTICA COBOT // VISOR RADIAL" : "COBOT KINEMATICS // RADIAL VIEWPORT");
       }
     }
 
@@ -1100,12 +1130,14 @@ end</textarea>
       const ch = challengeData[id];
       const isEs = appState.lang === 'es';
 
-      document.getElementById('modal-ch-tag').innerText = ch.tag;
+      document.getElementById('modal-ch-tag').innerText = isEs ? ch.tagEs : ch.tagEn;
       document.getElementById('modal-ch-xp').innerText = `+${ch.xp} XP`;
       document.getElementById('modal-ch-title').innerText = isEs ? ch.titleEs : ch.titleEn;
       document.getElementById('modal-ch-desc').innerText = isEs ? ch.descEs : ch.descEn;
       document.getElementById('modal-ch-goal').innerText = isEs ? ch.goalEs : ch.goalEn;
       document.getElementById('modal-ch-task').innerText = isEs ? ch.taskEs : ch.taskEn;
+      document.getElementById('modal-lbl-learning-goal').innerText = i18n[appState.lang].modalLblGoal;
+      document.getElementById('modal-lbl-task-prefix').innerText = i18n[appState.lang].modalLblTask;
       document.getElementById('modal-ch-btn-action').innerText = i18n[appState.lang].btnModalAction;
       document.getElementById('btn-ch-validate').innerText = i18n[appState.lang].btnModalValidate;
 
@@ -1142,7 +1174,7 @@ end</textarea>
       const badge = document.getElementById(ch.badgeId);
       if (badge) {
         badge.className = "text-industrial-emerald font-semibold text-[11px]";
-        badge.innerHTML = '<i class="fa-solid fa-check"></i> Superado';
+        badge.innerHTML = `<i class="fa-solid fa-check"></i> ${appState.lang === 'es' ? 'Superado' : 'Passed'}`;
       }
       alert(appState.lang === 'es' ? `¡Prueba validada con éxito! Has completado el ${ch.titleEs} (+${ch.xp} XP).` : `Test validated successfully! You completed ${ch.titleEn} (+${ch.xp} XP).`);
     }
@@ -1176,12 +1208,20 @@ end</textarea>
         'op-title': t.opTitle, 'op-sub': t.opSub, 'ed-title': t.edTitle, 'ed-sub': t.edSub, 'btn-transpile-now': t.btnTranspileNow,
         'ed-in-header': t.edInHeader, 'ed-out-header': t.edOutHeader, 'bib-badge': t.bibBadge, 'bib-title': t.bibTitle,
         'bib-desc': t.bibDesc, 'bib-xp-label': t.bibXpLabel, 'lbl-diploma-btn': t.lblDiplomaBtn,
-        'xyz-main-title': t.xyzMainTitle, 'xyz-main-sub': t.xyzMainSub, 'xyz-base-title': t.xyzBaseTitle,
-        'xyz-base-desc': t.xyzBaseDesc, 'xyz-tool-title': t.xyzToolTitle, 'xyz-tool-desc': t.xyzToolDesc,
+        'badge-master-lesson': t.badgeMasterLesson,
+        'xyz-main-title': t.xyzMainTitle, 'xyz-main-sub': t.xyzMainSub,
+        'xyz-base-title': t.xyzBaseTitle, 'xyz-base-tag': t.xyzBaseTag, 'xyz-base-desc': t.xyzBaseDesc,
+        'xyz-base-x-text': t.xyzBaseX, 'xyz-base-y-text': t.xyzBaseY, 'xyz-base-z-text': t.xyzBaseZ, 'xyz-base-tip': t.xyzBaseTip,
+        'xyz-tool-title': t.xyzToolTitle, 'xyz-tool-tag': t.xyzToolTag, 'xyz-tool-desc': t.xyzToolDesc,
+        'xyz-tool-z-text': t.xyzToolZ, 'xyz-tool-x-text': t.xyzToolX, 'xyz-tool-y-text': t.xyzToolY, 'xyz-tool-tip': t.xyzToolTip,
         'bib-c1-title': t.bibC1Title, 'bib-c1-desc': t.bibC1Desc, 'bib-c2-title': t.bibC2Title, 'bib-c2-desc': t.bibC2Desc,
         'bib-c3-title': t.bibC3Title, 'bib-c3-desc': t.bibC3Desc, 'bib-ch-header': t.bibChHeader,
-        'r1-title': t.r1Title, 'r1-desc': t.r1Desc, 'r2-title': t.r2Title, 'r2-desc': t.r2Desc,
-        'r3-title': t.r3Title, 'r3-desc': t.r3Desc, 'r4-title': t.r4Title, 'r4-desc': t.r4Desc
+        'r1-title': t.r1Title, 'r1-desc': t.r1Desc, 'btn-r1': t.btnR1,
+        'r2-title': t.r2Title, 'r2-desc': t.r2Desc, 'btn-r2': t.btnR2,
+        'r3-title': t.r3Title, 'r3-desc': t.r3Desc, 'btn-r3': t.btnR3,
+        'r4-title': t.r4Title, 'r4-desc': t.r4Desc, 'btn-r4': t.btnR4,
+        'modal-lbl-learning-goal': t.modalLblGoal, 'modal-lbl-task-prefix': t.modalLblTask,
+        'modal-ch-btn-action': t.btnModalAction, 'btn-ch-validate': t.btnModalValidate
       };
 
       for (const [id, val] of Object.entries(map)) {
@@ -1190,6 +1230,8 @@ end</textarea>
       }
       const simLabel = document.getElementById('btn-sim-label');
       if (simLabel) simLabel.innerText = appState.simulating ? t.btnSimStop : t.btnSimPlay;
+
+      renderCobotKinematics();
     }
 
     function openDiplomaModal() {
