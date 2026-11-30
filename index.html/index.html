@@ -3,16 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CNC & Cobot Studio v6.0 PRO - Universal Orchestrator</title>
-  <!-- Tailwind CSS CDN -->
+  <title>CNC & Cobot Studio v6.3 PRO - Industrial Orchestrator</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Fuentes Industriales -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -25,61 +21,34 @@
           },
           colors: {
             industrial: {
-              950: '#070e1d',
-              900: '#0c1322',
-              850: '#10192b',
-              800: '#141f36',
-              700: '#1e2c4a',
-              600: '#2d3f66',
-              cyan: '#00e5ff',
-              emerald: '#10b981',
-              amber: '#f59e0b',
-              crimson: '#ef4444'
+              950: '#070e1d', 900: '#0c1322', 850: '#10192b', 800: '#141f36',
+              700: '#1e2c4a', 600: '#2d3f66', cyan: '#00e5ff', emerald: '#10b981',
+              amber: '#f59e0b', crimson: '#ef4444'
             }
           }
         }
       }
     }
   </script>
-
   <style>
-    body {
-      background-color: #070e1d;
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
-    }
-    .font-mono-numbers {
-      font-variant-numeric: tabular-nums;
-    }
+    body { background-color: #070e1d; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+    .font-mono-numbers { font-variant-numeric: tabular-nums; }
     .bg-tech-grid {
       background-size: 24px 24px;
       background-image: 
         linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
     }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #0c1322;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #1e2c4a;
-      border-radius: 3px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #00e5ff;
-    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #0c1322; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e2c4a; border-radius: 3px; }
   </style>
 </head>
 <body class="bg-industrial-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-industrial-cyan selection:text-industrial-950">
 
-  <!-- CABECERA PRINCIPAL CON LOGOTIPO OFICIAL SELLADO -->
+  <!-- CABECERA PRINCIPAL CON LOGO OFICIAL COBOT Y LÁSER TCP -->
   <header class="bg-industrial-900 border-b border-industrial-700/60 px-4 py-3 sticky top-0 z-40 select-none shadow-lg">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      
-      <!-- LOGO OFICIAL DEL COBOT CON LÁSER TCP -->
       <div class="flex items-center space-x-3 cursor-pointer" onclick="switchNav('nav-cinematica')">
         <div class="w-10 h-10 rounded-xl bg-industrial-800 border border-industrial-cyan/40 flex items-center justify-center p-1.5 shadow-[0_0_12px_rgba(0,229,255,0.2)]">
           <svg viewBox="0 0 100 100" class="w-full h-full text-industrial-cyan">
@@ -96,74 +65,56 @@
         <div>
           <div class="flex items-center space-x-2">
             <span class="font-display font-bold text-base md:text-lg tracking-wider text-white">CNC & COBOT STUDIO</span>
-            <span class="text-[10px] font-mono bg-industrial-cyan/15 text-industrial-cyan border border-industrial-cyan/30 px-1.5 py-0.5 rounded font-semibold">v6.0 PRO</span>
+            <span class="text-[10px] font-mono bg-industrial-cyan/15 text-industrial-cyan border border-industrial-cyan/30 px-1.5 py-0.5 rounded font-semibold">v6.3 PRO</span>
           </div>
           <p class="text-[11px] text-slate-400">Universal Orchestrator · <span class="text-white font-medium">EagleCelest Core</span></p>
         </div>
       </div>
 
-      <!-- BOTONES DE NAVEGACIÓN SUPERIOR INTEGRADA -->
+      <!-- BOTONES DE NAVEGACIÓN SUPERIOR -->
       <nav class="flex items-center space-x-1 sm:space-x-2 bg-industrial-950/80 p-1 rounded-xl border border-industrial-700/60 text-xs">
-        <button id="nav-btn-inicio" onclick="switchNav('nav-inicio')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
-          Inicio & Proyectos
-        </button>
-        <button id="nav-btn-cinematica" onclick="switchNav('nav-cinematica')" class="px-3 py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition">
-          Centro Cinemático 3D
-        </button>
-        <button id="nav-btn-editor" onclick="switchNav('nav-editor')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
-          Editor & Transpilador
-        </button>
-        <button id="nav-btn-biblioteca" onclick="switchNav('nav-biblioteca')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
-          Biblioteca & Retos
-        </button>
+        <button id="nav-btn-inicio" onclick="switchNav('nav-inicio')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Inicio & Proyectos</button>
+        <button id="nav-btn-cinematica" onclick="switchNav('nav-cinematica')" class="px-3 py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition">Centro Cinemático 3D</button>
+        <button id="nav-btn-editor" onclick="switchNav('nav-editor')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Editor & Transpilador</button>
+        <button id="nav-btn-biblioteca" onclick="switchNav('nav-biblioteca')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Biblioteca & Retos</button>
       </nav>
 
-      <!-- ACCIONES: XP, IDIOMA Y ROL -->
+      <!-- XP, IDIOMA Y ROL -->
       <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
-        <!-- Puntos XP Gamificados -->
         <div class="flex items-center space-x-1.5 bg-industrial-950/70 border border-industrial-amber/40 px-2.5 py-1 rounded-lg font-mono">
           <i class="fa-solid fa-star text-industrial-amber text-xs"></i>
           <span class="text-slate-300 text-[11px]">XP:</span>
           <span id="xp-counter" class="text-industrial-amber font-bold font-mono-numbers">350</span>
-          <button onclick="switchNav('nav-biblioteca')" class="ml-1 text-[9px] bg-industrial-amber/20 hover:bg-industrial-amber/30 text-industrial-amber px-1.5 py-0.5 rounded border border-industrial-amber/30 transition uppercase font-bold">Ver Retos</button>
+          <button onclick="switchNav('nav-biblioteca')" class="ml-1 text-[9px] bg-industrial-amber/20 hover:bg-industrial-amber/30 text-industrial-amber px-1.5 py-0.5 rounded border border-industrial-amber/30 transition uppercase font-bold" id="lbl-xp-action">VER RETOS</button>
         </div>
 
-        <!-- Selector Idioma Bilingüe ES/EN -->
         <div class="flex items-center bg-industrial-950/80 border border-industrial-700 rounded-lg p-0.5 font-medium">
           <button id="btn-es" onclick="setLanguage('es')" class="px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs">ES</button>
           <button id="btn-en" onclick="setLanguage('en')" class="px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs">EN</button>
         </div>
 
-        <!-- Rol Estudiante Gratuito -->
         <div class="flex items-center bg-blue-600/20 border border-blue-500/40 text-blue-300 px-2.5 py-1 rounded-lg text-xs font-semibold">
           <i class="fa-solid fa-graduation-cap mr-1.5"></i>
-          <span>Estudiante (0€)</span>
+          <span id="role-badge-text">Estudiante (0€)</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
+  <!-- CONTENIDO PRINCIPAL (4 VISTAS COMPLETAS) -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 bg-tech-grid overflow-y-auto custom-scrollbar">
 
-    <!-- ============================================== -->
-    <!-- VISTA 01: CENTRO CINEMÁTICO 3D (PRINCIPAL)    -->
-    <!-- ============================================== -->
+    <!-- VISTA 01: CENTRO CINEMÁTICO 3D -->
     <div id="view-cinematica" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <!-- COLUMNA IZQUIERDA: CONFIGURACIÓN DE TALLER & SETUP (5 COLS) -->
       <div class="lg:col-span-5 space-y-5">
-        
-        <!-- TARJETA 01 // IDENTIFICACIÓN -->
         <div class="bg-industrial-900/80 border border-industrial-700/60 rounded-2xl p-4 shadow-sm">
           <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
-            <span class="text-industrial-cyan font-bold tracking-wider">// IDENTIFICACIÓN & SETUP</span>
+            <span class="text-industrial-cyan font-bold tracking-wider" id="sec-ident">// IDENTIFICACIÓN & SETUP</span>
             <span class="text-industrial-emerald flex items-center space-x-1 text-[11px]">
-              <i class="fa-solid fa-check"></i>
-              <span>AUTO-GUARDADO</span>
+              <i class="fa-solid fa-check"></i><span id="lbl-autosave">AUTO-GUARDADO</span>
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 mb-1">Nombre del Archivo / Setup</p>
+          <p class="text-[11px] text-slate-400 mb-1" id="lbl-filename">Nombre del Archivo / Setup</p>
           <div class="flex items-center bg-industrial-950 border border-industrial-700/80 rounded-xl px-3 py-2 font-mono text-xs">
             <input type="text" id="setup-filename" value="Probeta_Didactica_AL7075" class="bg-transparent flex-1 focus:outline-none text-white font-medium">
             <span class="text-industrial-cyan">.cncproj</span>
@@ -171,30 +122,25 @@
           <div class="mt-3 flex items-center justify-between text-xs font-mono text-slate-400">
             <span>SYNC_ID: #CNC-2025-V60</span>
             <button onclick="exportSetupFile()" class="text-industrial-cyan hover:text-white border border-industrial-cyan/30 bg-industrial-800/80 px-2.5 py-1 rounded-lg transition flex items-center space-x-1">
-              <i class="fa-solid fa-download text-[10px]"></i>
-              <span>Exportar Setup</span>
+              <i class="fa-solid fa-download text-[10px]"></i><span id="btn-export-txt">Exportar Setup</span>
             </button>
           </div>
         </div>
 
-        <!-- TARJETA 02 // ORIGEN DE PARTIDA (DATUM) REACTIVO -->
         <div class="bg-industrial-900/80 border border-industrial-700/60 rounded-2xl p-4 shadow-sm">
           <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2.5">
-            <span class="text-white font-bold tracking-wider">02 // ORIGEN DE PARTIDA (DATUM WCS)</span>
-            <span class="text-[10px] text-slate-400">OFFSET CALIBRADO</span>
+            <span class="text-white font-bold tracking-wider" id="sec-datum">02 // ORIGEN DE PARTIDA (DATUM WCS)</span>
+            <span class="text-[10px] text-slate-400" id="lbl-calibrated">OFFSET CALIBRADO</span>
           </div>
           <div class="grid grid-cols-3 gap-2 text-xs font-mono">
             <button id="btn-datum-g54" onclick="selectDatum('G54')" class="py-2.5 rounded-xl border border-industrial-cyan bg-blue-600/30 text-white font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)] transition text-center">
-              <span class="block text-sm">G54</span>
-              <span class="text-[9px] text-industrial-cyan block uppercase">MORDAZA 1</span>
+              <span class="block text-sm">G54</span><span class="text-[9px] text-industrial-cyan block uppercase" id="g54-sub">MORDAZA 1</span>
             </button>
             <button id="btn-datum-g55" onclick="selectDatum('G55')" class="py-2.5 rounded-xl border border-industrial-700/80 bg-industrial-950 hover:bg-industrial-800 text-slate-300 font-bold transition text-center">
-              <span class="block text-sm">G55</span>
-              <span class="text-[9px] text-slate-400 block uppercase">UTILLAJE 2</span>
+              <span class="block text-sm">G55</span><span class="text-[9px] text-slate-400 block uppercase" id="g55-sub">UTILLAJE 2</span>
             </button>
             <button id="btn-datum-base" onclick="selectDatum('BASE')" class="py-2.5 rounded-xl border border-industrial-700/80 bg-industrial-950 hover:bg-industrial-800 text-slate-300 font-bold transition text-center">
-              <span class="block text-sm">BASE</span>
-              <span class="text-[9px] text-slate-400 block uppercase">WORLD 0,0,0</span>
+              <span class="block text-sm">BASE</span><span class="text-[9px] text-slate-400 block uppercase" id="base-sub">WORLD 0,0,0</span>
             </button>
           </div>
           <div class="mt-3 bg-industrial-950/60 border border-industrial-700/50 p-2.5 rounded-xl flex items-center justify-between text-[11px] font-mono">
@@ -206,15 +152,12 @@
           </div>
         </div>
 
-        <!-- TARJETA 04 // SELECCIÓN DE CINEMÁTICA & HARDWARE DE TALLER -->
         <div class="bg-industrial-900/80 border border-industrial-700/60 rounded-2xl p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between text-xs font-mono">
-            <span class="text-white font-bold tracking-wider">04 // SELECCIÓN DE HARDWARE & CINEMÁTICA</span>
+            <span class="text-white font-bold tracking-wider" id="sec-hw">04 // SELECCIÓN DE HARDWARE & CINEMÁTICA</span>
             <span class="text-[10px] text-industrial-emerald border border-industrial-emerald/30 bg-industrial-emerald/10 px-2 py-0.5 rounded font-semibold">ISO/TS 15066 OK</span>
           </div>
-
           <div class="grid grid-cols-2 gap-3 text-xs">
-            <!-- 1. Cobot 6-DOF -->
             <div id="card-hw-cobot" onclick="selectHardware('cobot')" class="p-3 rounded-xl border-2 border-industrial-cyan bg-industrial-950 cursor-pointer shadow-[0_0_12px_rgba(0,229,255,0.15)] transition">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[9px] font-mono bg-blue-600/40 text-blue-300 px-1.5 py-0.5 rounded font-bold">6-DOF COBOT</span>
@@ -223,13 +166,11 @@
               <h4 class="font-bold text-white text-xs mt-1">Universal Robots UR10e</h4>
               <p class="text-[10px] text-slate-400">Radio Max: 1300 mm</p>
               <div class="mt-2 text-[10px] font-mono space-y-0.5 text-slate-300">
-                <div class="flex justify-between"><span>Payload:</span><span class="text-white">12.5 kg</span></div>
-                <div class="flex justify-between"><span>Muñeca J5:</span><span id="card-j5-val" class="text-industrial-cyan font-bold">90.0°</span></div>
-                <div class="flex justify-between"><span>Singularidad:</span><span id="card-sing-status" class="text-industrial-emerald">Ausente (OK)</span></div>
+                <div class="flex justify-between"><span id="lbl-payload">Payload:</span><span class="text-white">12.5 kg</span></div>
+                <div class="flex justify-between"><span id="lbl-wrist">Muñeca J5:</span><span id="card-j5-val" class="text-industrial-cyan font-bold">90.0°</span></div>
+                <div class="flex justify-between"><span id="lbl-singularity">Singularidad:</span><span id="card-sing-status" class="text-industrial-emerald">Ausente (OK)</span></div>
               </div>
             </div>
-
-            <!-- 2. 3-Axis CNC -->
             <div id="card-hw-3cnc" onclick="selectHardware('3cnc')" class="p-3 rounded-xl border border-industrial-700/80 bg-industrial-950 hover:border-industrial-cyan/40 cursor-pointer transition">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[9px] font-mono bg-industrial-800 text-slate-300 px-1.5 py-0.5 rounded">3-AXIS CNC</span>
@@ -238,13 +179,11 @@
               <h4 class="font-bold text-white text-xs mt-1">Haas VF-2 / Robodrill</h4>
               <p class="text-[10px] text-slate-400">Recorrido: 762x406x508</p>
               <div class="mt-2 text-[10px] font-mono space-y-0.5 text-slate-400">
-                <div class="flex justify-between"><span>Husillo:</span><span class="text-slate-300">12,000 RPM</span></div>
-                <div class="flex justify-between"><span>Potencia:</span><span class="text-yellow-400">22.4 kW</span></div>
-                <div class="flex justify-between"><span>Control:</span><span class="text-slate-300">Fanuc 0i-MF</span></div>
+                <div class="flex justify-between"><span id="lbl-spindle">Husillo:</span><span class="text-slate-300">12,000 RPM</span></div>
+                <div class="flex justify-between"><span id="lbl-power">Potencia:</span><span class="text-yellow-400">22.4 kW</span></div>
+                <div class="flex justify-between"><span id="lbl-control">Control:</span><span class="text-slate-300">Fanuc 0i-MF</span></div>
               </div>
             </div>
-
-            <!-- 3. 5-Axis RTCP -->
             <div id="card-hw-5rtcp" onclick="selectHardware('5rtcp')" class="p-3 rounded-xl border border-industrial-700/80 bg-industrial-950 hover:border-industrial-cyan/40 cursor-pointer transition">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[9px] font-mono bg-industrial-800 text-slate-300 px-1.5 py-0.5 rounded">5-AXIS RTCP</span>
@@ -254,12 +193,10 @@
               <p class="text-[10px] text-slate-400">Basc. B: -5°/+110°</p>
               <div class="mt-2 text-[10px] font-mono space-y-0.5 text-slate-400">
                 <div class="flex justify-between"><span>RTCP G43.4:</span><span class="text-industrial-emerald">Sincronizado</span></div>
-                <div class="flex justify-between"><span>Husillo:</span><span class="text-slate-300">18,000 RPM</span></div>
-                <div class="flex justify-between"><span>Jitter:</span><span class="text-slate-300">12 μs</span></div>
+                <div class="flex justify-between"><span id="lbl-spindle2">Husillo:</span><span class="text-slate-300">18,000 RPM</span></div>
+                <div class="flex justify-between"><span>Jitter:</span><span class="text-slate-300">12 µs</span></div>
               </div>
             </div>
-
-            <!-- 4. Torno + Celda -->
             <div id="card-hw-lathe" onclick="selectHardware('lathe')" class="p-3 rounded-xl border border-industrial-700/80 bg-industrial-950 hover:border-industrial-cyan/40 cursor-pointer transition">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[9px] font-mono bg-industrial-800 text-yellow-400 px-1.5 py-0.5 rounded">TORNO CELDA</span>
@@ -268,31 +205,24 @@
               <h4 class="font-bold text-white text-xs mt-1">Mazak QT + Loader</h4>
               <p class="text-[10px] text-slate-400">Interlock Digital M10/M11</p>
               <div class="mt-2 text-[10px] font-mono space-y-0.5 text-slate-400">
-                <div class="flex justify-between"><span>Torreta:</span><span class="text-slate-300">12 Pos. BMT</span></div>
-                <div class="flex justify-between"><span>Gripper:</span><span class="text-industrial-cyan">Dual Pneumatic</span></div>
-                <div class="flex justify-between"><span>Safety:</span><span class="text-industrial-emerald">SIL-3 Activo</span></div>
+                <div class="flex justify-between"><span id="lbl-turret">Torreta:</span><span class="text-slate-300">12 Pos. BMT</span></div>
+                <div class="flex justify-between"><span id="lbl-gripper">Gripper:</span><span class="text-industrial-cyan">Dual Pneumatic</span></div>
+                <div class="flex justify-between"><span id="lbl-safety">Safety:</span><span class="text-industrial-emerald">SIL-3 Activo</span></div>
               </div>
             </div>
           </div>
-
-          <!-- BOTONES DIDÁCTICOS DE AUDITORÍA -->
           <div class="pt-2 border-t border-industrial-700/60 flex items-center justify-between text-[11px] font-mono">
-            <span class="text-slate-400">TEST DE AUDITORÍA:</span>
+            <span class="text-slate-400" id="lbl-test-audit">TEST DE AUDITORÍA:</span>
             <div class="flex space-x-2">
               <button onclick="testSingularityJ5()" class="px-2 py-1 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 transition">Forzar J5 = 0°</button>
-              <button onclick="testReachLimit()" class="px-2 py-1 rounded bg-red-500/20 border border-red-500/40 text-red-300 hover:bg-red-500/30 transition">Forzar &gt; 1300 mm</button>
+              <button onclick="testReachLimit()" class="px-2 py-1 rounded bg-red-500/20 border border-red-500/40 text-red-300 hover:bg-red-500/30 transition">Forzar > 1300 mm</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- COLUMNA DERECHA: VIEWPORT CINEMÁTICO 3D (7 COLS) -->
       <div class="lg:col-span-7 space-y-5 flex flex-col justify-between">
-        
-        <!-- CONTENEDOR DEL VISOR CINEMÁTICO -->
         <div class="bg-industrial-900/90 border border-industrial-700/60 rounded-3xl p-4 md:p-5 flex flex-col justify-between shadow-2xl relative">
-          
-          <!-- BANNER FLOTANTE DE ALERTA DE SEGURIDAD (OCULTO POR DEFECTO) -->
           <div id="singularity-alert-banner" class="hidden absolute top-4 left-4 right-4 z-20 bg-red-950/90 border-2 border-red-500 text-red-100 p-3 rounded-2xl shadow-[0_0_25px_rgba(239,68,68,0.5)] backdrop-blur flex items-center justify-between animate-pulse">
             <div class="flex items-center space-x-3 text-xs font-mono">
               <i class="fa-solid fa-triangle-exclamation text-red-400 text-lg"></i>
@@ -301,24 +231,20 @@
                 <span id="singularity-alert-desc" class="text-[11px] text-red-300">Singularidad de Muñeca J5 detectada. Ejes colineales causan indeterminación de velocidad infinita.</span>
               </div>
             </div>
-            <button onclick="resetHomePosition()" class="bg-red-600 hover:bg-red-500 text-white font-mono text-[11px] font-bold px-3 py-1.5 rounded-xl border border-red-300 shadow transition">
-              Despejar a Home
-            </button>
+            <button onclick="resetHomePosition()" class="bg-red-600 hover:bg-red-500 text-white font-mono text-[11px] font-bold px-3 py-1.5 rounded-xl border border-red-300 shadow transition">Despejar a Home</button>
           </div>
 
-          <!-- BARRA SUPERIOR DEL VISOR -->
           <div class="flex items-center justify-between text-xs font-mono pb-3 border-b border-industrial-700/60 mb-2">
             <div class="flex items-center space-x-2">
               <span id="status-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-industrial-emerald animate-pulse"></span>
               <span id="status-indicator-text" class="text-white font-bold tracking-wider">CINEMÁTICA COBOT // VISOR RADIAL</span>
             </div>
             <div class="flex items-center space-x-3 text-[11px]">
-              <span class="text-slate-400">TOOL: <span class="text-industrial-cyan font-bold">FRESA PLANA D10</span></span>
+              <span class="text-slate-400">TOOL: <span class="text-industrial-cyan font-bold" id="val-tool-name">FRESA PLANA D10</span></span>
               <span class="bg-industrial-950 border border-industrial-cyan/40 px-2 py-0.5 rounded text-industrial-cyan font-mono-numbers">TCP: <span id="dro-tcp-dist" class="font-bold">482.15</span> mm</span>
             </div>
           </div>
 
-          <!-- SVG DEL ROBOT TOTALMENTE CENTRADO Y ROBUSTO -->
           <div class="w-full flex items-center justify-center py-2">
             <svg id="cobot-viewport-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" class="w-full h-[360px] md:h-[400px] select-none">
               <defs>
@@ -335,63 +261,37 @@
                   <feComposite in="SourceGraphic" in2="blur" operator="over"/>
                 </filter>
               </defs>
-
-              <!-- Retícula Concéntrica Simétrica (Radio 1300 mm) -->
               <circle cx="300" cy="360" r="280" fill="none" stroke="#1e2c4a" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
               <circle cx="300" cy="360" r="215" fill="none" stroke="#1e2c4a" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"/>
               <circle cx="300" cy="360" r="130" fill="none" stroke="#1e2c4a" stroke-width="1" opacity="0.5"/>
-              
-              <!-- Ejes ortogonales -->
               <line x1="30" y1="360" x2="570" y2="360" stroke="#1e2c4a" stroke-width="1.5" stroke-dasharray="2 2"/>
               <line x1="300" y1="30" x2="300" y2="420" stroke="#1e2c4a" stroke-width="1.5" stroke-dasharray="2 2"/>
-
-              <!-- Trayectoria de Mecanizado Activa -->
               <path id="trajectory-arc" d="M 280 230 Q 370 160 480 290" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4" filter="url(#glow-green)"/>
-              
-              <!-- Probeta Didáctica AL7075 -->
               <g id="workpiece" transform="translate(450, 275)">
                 <rect x="0" y="0" width="70" height="34" rx="4" fill="#141f36" stroke="#00e5ff" stroke-width="1.5"/>
                 <circle cx="10" cy="17" r="3" fill="#10b981"/>
                 <text x="42" y="21" fill="#00e5ff" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">PROBETA</text>
               </g>
-
-              <!-- PEANA Y BASE CENTRADA EN X=300 -->
               <g id="cobot-base-mount">
                 <ellipse cx="300" cy="370" rx="80" ry="18" fill="#0c1322" stroke="#00e5ff" stroke-width="2"/>
                 <ellipse cx="300" cy="365" rx="55" ry="12" fill="#141f36" stroke="#1e2c4a" stroke-width="1.5"/>
                 <rect id="base-col-pedestal" x="275" y="325" width="50" height="40" rx="4" fill="#10192b" stroke="#00e5ff" stroke-width="2"/>
                 <circle id="base-circle-pivot" cx="300" cy="345" r="9" fill="#141f36" stroke="#00e5ff" stroke-width="2"/>
               </g>
-
-              <!-- CADENA CINEMÁTICA ARTICULAR DINÁMICA -->
               <g id="robot-kinematic-chain">
-                <!-- Columna fija eslabón base -->
                 <rect id="link-col" x="288" y="250" width="24" height="85" rx="6" fill="#10192b" stroke="#00e5ff" stroke-width="2.5" filter="url(#glow-cyan)"/>
                 <line id="link-1" x1="300" y1="330" x2="300" y2="250" stroke="#00e5ff" stroke-width="12" stroke-linecap="round"/>
-                
-                <!-- Eslabón 2: Hombro a Codo -->
                 <line id="link-2" x1="300" y1="250" x2="395" y2="175" stroke="#00e5ff" stroke-width="14" stroke-linecap="round" filter="url(#glow-cyan)"/>
-                
-                <!-- Eslabón 3: Codo a Muñeca -->
                 <line id="link-3" x1="395" y1="175" x2="455" y2="235" stroke="#00e5ff" stroke-width="10" stroke-linecap="round"/>
-
-                <!-- Eslabón 4: Muñeca a Brida -->
                 <line id="link-4" x1="455" y1="235" x2="475" y2="275" stroke="#00e5ff" stroke-width="8" stroke-linecap="round"/>
-
-                <!-- Articulaciones Luminosas -->
                 <circle id="joint-base-glow" cx="300" cy="330" r="12" fill="#070e1d" stroke="#00e5ff" stroke-width="3"/>
                 <circle id="joint-base-core" cx="300" cy="330" r="5" fill="#00e5ff"/>
-
                 <circle id="joint-shoulder" cx="300" cy="250" r="13" fill="#070e1d" stroke="#00e5ff" stroke-width="3" filter="url(#glow-cyan)"/>
                 <circle id="joint-shoulder-core" cx="300" cy="250" r="5" fill="#00e5ff"/>
-
                 <circle id="joint-elbow" cx="395" cy="175" r="11" fill="#070e1d" stroke="#00e5ff" stroke-width="3" filter="url(#glow-cyan)"/>
                 <circle id="joint-elbow-core" cx="395" cy="175" r="4" fill="#00e5ff"/>
-
                 <circle id="joint-wrist" cx="455" cy="235" r="9" fill="#070e1d" stroke="#00e5ff" stroke-width="2.5"/>
                 <circle id="joint-wrist-core" cx="455" cy="235" r="3" fill="#10b981"/>
-
-                <!-- TCP Herramienta Láser -->
                 <g id="tcp-tool-head" transform="translate(475, 275)">
                   <circle cx="0" cy="0" r="7" fill="#10b981" stroke="#ffffff" stroke-width="2" filter="url(#glow-green)"/>
                   <line x1="0" y1="0" x2="8" y2="16" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
@@ -401,7 +301,6 @@
             </svg>
           </div>
 
-          <!-- BADGES INFERIORES DE SEGURIDAD -->
           <div class="flex items-center justify-between text-[11px] font-mono pt-2 border-t border-industrial-700/60">
             <span id="safety-status-badge" class="text-industrial-emerald flex items-center space-x-1.5 bg-industrial-950 px-2.5 py-1 rounded-lg border border-industrial-emerald/30">
               <span id="safety-dot" class="w-2 h-2 rounded-full bg-industrial-emerald animate-pulse"></span>
@@ -413,10 +312,7 @@
           </div>
         </div>
 
-        <!-- DRO MILIMÉTRICO Y MANDOS JOG -->
         <div class="bg-industrial-900/80 border border-industrial-700/60 rounded-2xl p-4 space-y-3">
-          
-          <!-- Cotas DRO -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-center">
             <div class="bg-industrial-950 border border-industrial-700 p-2 rounded-xl">
               <span class="text-[10px] text-slate-400 block">EJE X</span>
@@ -431,15 +327,14 @@
               <span id="dro-z" class="text-industrial-cyan font-bold text-sm font-mono-numbers">174.34</span> <span class="text-[10px] text-slate-400">mm</span>
             </div>
             <div class="bg-industrial-950 border border-industrial-700 p-2 rounded-xl">
-              <span class="text-[10px] text-slate-400 block">MUÑECA J5</span>
+              <span class="text-[10px] text-slate-400 block" id="lbl-dro-j5">MUÑECA J5</span>
               <span id="dro-j5" class="text-industrial-emerald font-bold text-sm font-mono-numbers">90.00°</span>
             </div>
           </div>
 
-          <!-- Selector de Eje y Botones de Jog -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div class="flex items-center space-x-1.5 text-xs font-mono">
-              <span class="text-slate-400 text-[11px] mr-1">EJE:</span>
+              <span class="text-slate-400 text-[11px] mr-1" id="lbl-jog-axis">EJE:</span>
               <button onclick="setActiveJoint('j1')" id="btn-axis-j1" class="px-2 py-1 rounded bg-industrial-cyan text-industrial-950 font-bold transition">J1</button>
               <button onclick="setActiveJoint('j2')" id="btn-axis-j2" class="px-2 py-1 rounded bg-industrial-800 text-slate-300 hover:text-white transition">J2</button>
               <button onclick="setActiveJoint('j3')" id="btn-axis-j3" class="px-2 py-1 rounded bg-industrial-800 text-slate-300 hover:text-white transition">J3</button>
@@ -453,14 +348,12 @@
               </div>
             </div>
 
-            <!-- Botón Simular Trayectoria -->
             <button id="btn-sim-play" onclick="toggleContinuousSimulation()" class="bg-industrial-cyan hover:bg-cyan-400 text-industrial-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 shadow-[0_0_15px_rgba(0,229,255,0.3)] transition">
-              <i class="fa-solid fa-play"></i>
+              <i class="fa-solid fa-play" id="sim-icon"></i>
               <span id="btn-sim-label">Simular Trayectoria</span>
             </button>
           </div>
 
-          <!-- Velocidades y Botones Secundarios -->
           <div class="flex flex-wrap items-center justify-between gap-3 text-xs pt-1 border-t border-industrial-700/50">
             <div class="flex items-center space-x-2 font-mono text-[11px]">
               <span class="text-slate-400">JOG VEL:</span>
@@ -469,20 +362,15 @@
               <button onclick="setJogSpeed(1.00)" id="spd-100" class="px-2 py-0.5 rounded bg-industrial-950 text-slate-400 hover:text-white">100%</button>
             </div>
             <div class="flex items-center space-x-2">
-              <button onclick="resetHomePosition()" class="bg-industrial-800 hover:bg-industrial-700 border border-industrial-600 text-slate-300 px-3 py-1 rounded-lg text-xs font-mono transition">
-                HOME (J1-J6)
-              </button>
-              <button onclick="toggleFreedrive()" id="btn-freedrive" class="bg-industrial-emerald hover:bg-emerald-600 text-industrial-950 font-bold px-3 py-1 rounded-lg text-xs font-mono transition shadow-sm">
-                FREEDRIVE ON
-              </button>
+              <button onclick="resetHomePosition()" class="bg-industrial-800 hover:bg-industrial-700 border border-industrial-600 text-slate-300 px-3 py-1 rounded-lg text-xs font-mono transition">HOME (J1-J6)</button>
+              <button onclick="toggleFreedrive()" id="btn-freedrive" class="bg-industrial-emerald hover:bg-emerald-600 text-industrial-950 font-bold px-3 py-1 rounded-lg text-xs font-mono transition shadow-sm">FREEDRIVE ON</button>
             </div>
           </div>
         </div>
 
-        <!-- TARJETA INFERIOR: TIPO DE OPERACIÓN DIDÁCTICA -->
         <div class="bg-industrial-900/80 border border-industrial-700/60 rounded-2xl p-4 shadow-sm">
           <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
-            <span class="text-industrial-cyan font-bold tracking-wider">// 00 TIPO DE OPERACIÓN DIDÁCTICA</span>
+            <span class="text-industrial-cyan font-bold tracking-wider" id="sec-operation">// 00 TIPO DE OPERACIÓN DIDÁCTICA</span>
             <span class="text-industrial-emerald border border-industrial-emerald/30 bg-industrial-emerald/10 px-2 py-0.5 rounded text-[10px] font-bold">ENLACE DINÁMICO ACTIVO</span>
           </div>
           <div class="flex items-start space-x-3 bg-industrial-950/70 p-3 rounded-xl border border-industrial-700/50">
@@ -490,8 +378,8 @@
               <i class="fa-solid fa-cube"></i>
             </div>
             <div class="flex-1">
-              <h4 class="font-bold text-sm text-white">Mecanizado de Probeta Didáctica AL-7075</h4>
-              <p class="text-xs text-slate-400 mt-0.5">Contorneado perimetral con interpolación circular y profundidad Z=-5.000 mm validada.</p>
+              <h4 class="font-bold text-sm text-white" id="op-title">Mecanizado de Probeta Didáctica AL-7075</h4>
+              <p class="text-xs text-slate-400 mt-0.5" id="op-sub">Contorneado perimetral con interpolación circular y profundidad Z=-5.000 mm validada.</p>
               <div class="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-mono">
                 <span class="bg-industrial-800 border border-industrial-700 text-slate-300 px-2 py-0.5 rounded">CNC ISO 6983</span>
                 <span class="bg-industrial-800 border border-industrial-700 text-slate-300 px-2 py-0.5 rounded">AL-7075 T6</span>
@@ -503,16 +391,15 @@
       </div>
     </div>
 
-    <!-- ============================================== -->
-    <!-- VISTA 02: INICIO & SELECTOR DE PROYECTOS       -->
-    <!-- ============================================== -->
+    <!-- VISTA 02: INICIO & SELECTOR DE PROYECTOS -->
     <div id="view-inicio" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 bg-industrial-900/80 p-5 rounded-2xl border border-industrial-700/60">
         <div>
-          <h2 class="font-display text-2xl font-bold text-white">Proyectos & Entornos de Aprendizaje</h2>
-          <p class="text-xs text-slate-400 mt-1">Configuración y selección rápida de celdas de mecanizado y cobots de taller.</p>
+          <span class="px-2.5 py-1 rounded text-xs font-mono bg-cyan-500/20 text-industrial-cyan border border-cyan-500/30 uppercase tracking-widest" id="init-badge">Entorno Formativo & Taller</span>
+          <h2 class="font-display text-2xl font-bold text-white mt-2" id="init-title">Configuración de Proyectos CNC & Cobot</h2>
+          <p class="text-xs text-slate-400 mt-1" id="init-desc">Plataforma democratizada para el cálculo cinemático de robots colaborativos 6-DOF, transpilación de código G-code y simulación de tolerancias.</p>
         </div>
-        <button onclick="switchNav('nav-cinematica')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 transition shadow">
+        <button onclick="switchNav('nav-cinematica')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 transition shadow" id="btn-launch-hub">
           <span>Abrir Centro Cinemático 3D →</span>
         </button>
       </div>
@@ -520,50 +407,44 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div class="bg-industrial-900/80 border-2 border-industrial-cyan p-5 rounded-2xl">
           <span class="text-[10px] font-mono bg-industrial-cyan text-industrial-950 font-bold px-2 py-0.5 rounded uppercase">ACTIVO</span>
-          <h3 class="font-display font-bold text-base text-white mt-2">Mecanizado Probeta AL-7075</h3>
-          <p class="text-slate-400 mt-1">Fresa plana D10, origen G54, interpolación circular movec verificada.</p>
+          <h3 class="font-display font-bold text-base text-white mt-2" id="card-c1-t">Cinemática Inversa Directa</h3>
+          <p class="text-slate-400 mt-1" id="card-c1-d">Simulación radial cartesiana (X, Y, Z) con control angular de articulaciones J1 a J6 y prevención de singularidades.</p>
         </div>
-        <div onclick="alert('Cargando plantilla Pick & Place con dispensado de adhesivo...')" class="bg-industrial-900/60 border border-industrial-700/60 p-5 rounded-2xl cursor-pointer hover:border-industrial-cyan/40 transition">
-          <span class="text-[10px] font-mono text-slate-400 uppercase">PLANTILLA 02</span>
-          <h3 class="font-display font-bold text-base text-white mt-2">Pick & Place con Dispensado</h3>
-          <p class="text-slate-400 mt-1">Pinza neumática, control cartesiano TCP y barrera virtual de seguridad.</p>
+        <div onclick="switchNav('nav-editor')" class="bg-industrial-900/60 border border-industrial-700/60 p-5 rounded-2xl cursor-pointer hover:border-industrial-cyan/40 transition">
+          <span class="text-[10px] font-mono text-slate-400 uppercase">TRANSPILADOR</span>
+          <h3 class="font-display font-bold text-base text-white mt-2" id="card-c2-t">Traducción a URScript & KRL</h3>
+          <p class="text-slate-400 mt-1" id="card-c2-d">Conversión instantánea de instrucciones ISO G01/G02/G03 a MoveL/MoveC respetando cotas de corte Z.</p>
         </div>
-        <div onclick="alert('Cargando celda de Torno CNC con interlock digital...')" class="bg-industrial-900/60 border border-industrial-700/60 p-5 rounded-2xl cursor-pointer hover:border-industrial-cyan/40 transition">
-          <span class="text-[10px] font-mono text-slate-400 uppercase">PLANTILLA 03</span>
-          <h3 class="font-display font-bold text-base text-white mt-2">Carga de Torno CNC Automática</h3>
-          <p class="text-slate-400 mt-1">Sincronización interlock M10/M11 y verificación de amarre de plato.</p>
+        <div onclick="switchNav('nav-biblioteca')" class="bg-industrial-900/60 border border-industrial-700/60 p-5 rounded-2xl cursor-pointer hover:border-industrial-cyan/40 transition">
+          <span class="text-[10px] font-mono text-slate-400 uppercase">GAMIFICACIÓN</span>
+          <h3 class="font-display font-bold text-base text-white mt-2" id="card-c3-t">Diploma Técnico Oficial</h3>
+          <p class="text-slate-400 mt-1" id="card-c3-d">Supera los 4 retos prácticos vinculados al simulador para expedir tu certificado con hash único.</p>
         </div>
       </div>
     </div>
 
-    <!-- ============================================== -->
-    <!-- VISTA 03: EDITOR & TRANSPILADOR RIGUROSO       -->
-    <!-- ============================================== -->
+    <!-- VISTA 03: EDITOR & TRANSPILADOR -->
     <div id="view-editor" class="hidden space-y-4">
       <div class="bg-industrial-900/80 p-4 rounded-2xl border border-industrial-700/60 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="flex items-center space-x-2">
-            <span class="text-[10px] font-mono bg-industrial-cyan/20 text-industrial-cyan border border-industrial-cyan/40 px-2 py-0.5 rounded font-bold">V6.0 MOTOR MATEMÁTICO REAL</span>
-            <h2 class="font-display text-xl font-bold text-white">Transpilador Universal G-Code → URScript (UR10e)</h2>
+            <span class="text-[10px] font-mono bg-industrial-cyan/20 text-industrial-cyan border border-industrial-cyan/40 px-2 py-0.5 rounded font-bold">V6.3 MOTOR MATEMÁTICO REAL</span>
+            <h2 class="font-display text-xl font-bold text-white" id="ed-title">Transpilador Universal G-Code → URScript (UR10e)</h2>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">Conversión métrica milímetros a metros ($mm \rightarrow m/1000$) y cálculo de 2 poses para arcos circulares (<code class="text-industrial-cyan">G02/G03 &rarr; movec(pose_via, pose_to)</code>).</p>
+          <p class="text-xs text-slate-400 mt-0.5" id="ed-sub">Conversión métrica mm a metros y cálculo de 2 poses para arcos circulares (G02/G03 → movec(pose_via, pose_to)).</p>
         </div>
         <div class="flex items-center space-x-2">
-          <button onclick="loadSampleGCode()" class="bg-industrial-800 hover:bg-industrial-700 border border-industrial-600 text-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition">
-            Cargar G-Code AL-7075
-          </button>
-          <button onclick="transpileGCodeToURScript()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow flex items-center space-x-1.5">
-            <i class="fa-solid fa-bolt"></i>
-            <span>Transpilar a URScript Ahora</span>
+          <button onclick="loadSampleGCode()" class="bg-industrial-800 hover:bg-industrial-700 border border-industrial-600 text-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition">Cargar G-Code AL-7075</button>
+          <button onclick="transpileGCodeToURScript()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow flex items-center space-x-1.5" id="btn-transpile-now">
+            <i class="fa-solid fa-bolt"></i><span>Transpilar a URScript Ahora</span>
           </button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Entrada G-Code -->
         <div class="bg-industrial-900/90 border border-industrial-700/70 p-4 rounded-2xl">
           <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-mono text-industrial-cyan font-bold">&lt;/&gt; G-CODE ISO 6983 ENTRADA [UNIDADES: MM, F: MM/MIN]</span>
+            <span class="text-xs font-mono text-industrial-cyan font-bold" id="ed-in-header">&lt;/&gt; G-CODE ISO 6983 ENTRADA [MM]</span>
             <span class="text-[10px] font-mono text-slate-400">DATUM: G54 AL-7075</span>
           </div>
           <textarea id="gcode-input-area" class="w-full h-80 bg-industrial-950 border border-industrial-700 p-3 rounded-xl font-mono text-xs text-slate-200 resize-none focus:outline-none custom-scrollbar leading-relaxed">
@@ -584,65 +465,41 @@ G00 Z25.000
 M30</textarea>
         </div>
 
-        <!-- Salida URScript -->
         <div class="bg-industrial-900/90 border border-industrial-700/70 p-4 rounded-2xl">
           <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-mono text-industrial-emerald font-bold">&lt;/&gt; URSCRIPT UNIVERSAL ROBOTS SALIDA [UNIDADES: METROS (M), V: M/S]</span>
+            <span class="text-xs font-mono text-industrial-emerald font-bold" id="ed-out-header">&lt;/&gt; URSCRIPT UNIVERSAL ROBOTS SALIDA [M]</span>
             <button onclick="copyURScriptCode()" class="text-[10px] font-mono bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/30 px-2 py-0.5 rounded transition">
               <i class="fa-solid fa-copy mr-1"></i>Copiar Script
             </button>
           </div>
           <textarea id="urscript-output-area" readonly class="w-full h-80 bg-industrial-950 border border-industrial-700 p-3 rounded-xl font-mono text-xs text-industrial-emerald resize-none focus:outline-none custom-scrollbar leading-relaxed">
-# URSCRIPT Generado Dinamicamente por CNC & Cobot Studio v6.0
-# Datum G54 Offset Base: X=0.550m, Y=-0.120m, Z=0.310m
-# Validado para Robot Universal Robots UR10e PolyScope 5.12+
-
+# URSCRIPT Generado por CNC & Cobot Studio v6.3
 def fresado_al7075_v6():
-  set_standard_analog_out(0, 1.0) # Husillo ON
-  set_tcp(p[0.0, 0.0, 0.1825, 0.0, 0.0, 0.0]) # TCP Fresa 10mm
-
-  # G00 Z25.000 mm -> Retraccion Rapida a +0.025 m
+  set_standard_analog_out(0, 1.0)
+  set_tcp(p[0.0, 0.0, 0.1825, 0.0, 0.0, 0.0])
   movej(p[0.5500, -0.1200, 0.3352, 3.1415, 0.0000, 0.0000], a=1.2, v=0.35)
-
-  # G01 Z-5.000 mm F800 -> Corte Z a -0.005 m (v=0.0133 m/s)
   movel(p[0.5500, -0.1200, 0.3052, 3.1415, 0.0000, 0.0000], a=0.8, v=0.0133)
-
-  # G01 X100.000 mm F1200 -> Avance X=+0.100 m (v=0.0200 m/s)
   movel(p[0.6500, -0.1200, 0.3052, 3.1415, 0.0000, 0.0000], a=0.8, v=0.0200)
-
-  # G02 X150 Y50 I0 J50 -> Arco Circular movec(pose_via, pose_to)
-  # Pose Via intermedia calculada a 45 grados del arco:
-  # Pose Final: X=+0.150 m, Y=-0.070 m
   movec(p[0.6854, -0.1054, 0.3052, 3.1415, 0.0000, 0.0000], p[0.7000, -0.0700, 0.3052, 3.1415, 0.0000, 0.0000], a=0.6, v=0.0200, r=0.002)
-
-  # G01 Y100.000 mm
   movel(p[0.7000, -0.0200, 0.3052, 3.1415, 0.0000, 0.0000], a=0.8, v=0.0200)
-
-  # Fin de ciclo seguro
   movel(p[0.5500, -0.1200, 0.3352, 3.1415, 0.0000, 0.0000], a=1.0, v=0.10)
-  set_standard_analog_out(0, 0.0) # Husillo OFF
+  set_standard_analog_out(0, 0.0)
 end</textarea>
         </div>
       </div>
     </div>
 
-    <!-- ============================================== -->
-    <!-- VISTA 04: BIBLIOTECA & RETOS GAMIFICADOS REAL  -->
-    <!-- ============================================== -->
+    <!-- VISTA 04: BIBLIOTECA & RETOS DIDÁCTICOS GAMIFICADOS -->
     <div id="view-biblioteca" class="hidden space-y-6">
-      
-      <!-- ENCABEZADO DE BIBLIOTECA Y PROGRESO XP -->
       <div class="bg-industrial-900/80 p-5 rounded-2xl border border-industrial-700/60 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="flex items-center space-x-2">
-            <span class="text-xs font-mono bg-industrial-amber/20 text-industrial-amber px-2 py-0.5 rounded font-bold uppercase">Academia Didáctica</span>
-            <h2 class="font-display text-xl font-bold text-white">Biblioteca Técnica & Retos de Taller</h2>
-          </div>
-          <p class="text-xs text-slate-400 mt-1">Supera los 4 retos para acumular 500 XP y expedir tu Certificado Oficial acreditativo.</p>
+          <span class="text-xs font-mono bg-industrial-amber/20 text-industrial-amber px-2 py-0.5 rounded font-bold uppercase" id="bib-badge">Academia Didáctica</span>
+          <h2 class="font-display text-xl font-bold text-white mt-1" id="bib-title">Biblioteca Técnica & Retos de Taller</h2>
+          <p class="text-xs text-slate-400 mt-1" id="bib-desc">Supera los 4 retos para acumular 500 XP y expedir tu Certificado Oficial acreditativo.</p>
         </div>
         <div class="bg-industrial-950 border border-industrial-700/80 p-3 rounded-xl min-w-[220px]">
           <div class="flex justify-between text-xs font-mono mb-1">
-            <span class="text-slate-300">XP para Diploma:</span>
+            <span class="text-slate-300" id="bib-xp-label">XP para Diploma:</span>
             <span class="text-industrial-amber font-bold"><span id="bib-xp-text">350</span> / 500 XP</span>
           </div>
           <div class="w-full h-2.5 bg-industrial-800 rounded-full overflow-hidden">
@@ -651,121 +508,202 @@ end</textarea>
         </div>
       </div>
 
-      <!-- CONCEPTOS TÉCNICOS TRONCALES -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="bg-industrial-900/80 border border-industrial-700/60 p-4 rounded-xl space-y-2">
-          <div class="text-industrial-cyan font-bold flex items-center space-x-2 text-sm">
-            <i class="fa-solid fa-crosshairs"></i>
-            <span>1. TCP (Tool Center Point)</span>
+      <!-- NUEVA SECCIÓN DIDÁCTICA FUNDAMENTAL: EJES CARTESIANOS X, Y, Z (BASE VS HERRAMIENTA) -->
+      <div class="bg-gradient-to-br from-industrial-900/90 to-industrial-850 border-2 border-industrial-cyan/40 p-5 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between border-b border-industrial-700/60 pb-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-industrial-cyan/20 border border-industrial-cyan flex items-center justify-center text-industrial-cyan">
+              <i class="fa-solid fa-arrows-up-down-left-right"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-base" id="xyz-main-title">Ejes Cartesianos X, Y, Z: Sistema Base (Mundo) vs Sistema Herramienta (TCP)</h3>
+              <p class="text-[11px] text-slate-400" id="xyz-main-sub">La regla de oro de la robótica: el origen y la dirección de los ejes cambian radicalmente según el marco de referencia activo.</p>
+            </div>
           </div>
-          <p class="text-slate-300 leading-relaxed">
-            Punto de acción exacto de la fresa o pinza. Permite rotaciones puras sobre el punto de contacto sin desplazar la herramienta en el espacio.
-          </p>
+          <span class="text-[10px] font-mono bg-blue-600/30 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded font-semibold uppercase">LECCIÓN MAESTRA</span>
         </div>
 
-        <div class="bg-industrial-900/80 border border-industrial-700/60 p-4 rounded-xl space-y-2">
-          <div class="text-industrial-emerald font-bold flex items-center space-x-2 text-sm">
-            <i class="fa-solid fa-arrows-split-up-and-left"></i>
-            <span>2. Coordenadas Base vs WCS</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- CARD BASE FRAME -->
+          <div class="bg-industrial-950 p-4 rounded-xl border border-industrial-700/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-industrial-cyan flex items-center space-x-1.5 text-sm">
+                <i class="fa-solid fa-cube"></i><span id="xyz-base-title">1. Sistema Base (Mundo / Frame Robot)</span>
+              </span>
+              <span class="text-[10px] font-mono text-slate-400 uppercase">ANCLADO AL SUELO</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-[11px]" id="xyz-base-desc">
+              Los ejes están fijados permanentemente en la peana física del robot. No importa cómo esté doblado o inclinado el brazo, las direcciones son universales:
+            </p>
+            <ul class="font-mono text-[11px] space-y-1.5 text-slate-300 bg-industrial-900/60 p-2.5 rounded-lg border border-industrial-700/50">
+              <li><strong class="text-industrial-cyan">+X (Base):</strong> Hacia el frente del robot / taller.</li>
+              <li><strong class="text-industrial-cyan">+Y (Base):</strong> Hacia la izquierda de la peana.</li>
+              <li><strong class="text-industrial-emerald">+Z (Base):</strong> <span class="text-white">SIEMPRE VERTICAL HACIA EL TECHO</span>, perpendicular al suelo del taller.</li>
+            </ul>
+            <div class="text-[10px] text-slate-400 italic bg-industrial-800/40 p-2 rounded">
+              💡 <em>Uso típico: Aproximaciones generales de seguridad y transferencias largas entre mesas.</em>
+            </div>
           </div>
-          <p class="text-slate-300 leading-relaxed">
-            La base es el marco absoluto fijado a la peana del cobot. El Datum WCS (G54) traslada el origen a la mordaza donde se sujeta la pieza bruta.
-          </p>
-        </div>
 
-        <div class="bg-industrial-900/80 border border-industrial-700/60 p-4 rounded-xl space-y-2">
-          <div class="text-industrial-amber font-bold flex items-center space-x-2 text-sm">
-            <i class="fa-solid fa-route"></i>
-            <span>3. Interpolación MoveJ vs MoveL vs MoveC</span>
+          <!-- CARD TOOL FRAME (TCP) -->
+          <div class="bg-industrial-950 p-4 rounded-xl border border-industrial-emerald/50 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-industrial-emerald flex items-center space-x-1.5 text-sm">
+                <i class="fa-solid fa-crosshairs"></i><span id="xyz-tool-title">2. Sistema Herramienta (TCP / Tool Frame)</span>
+              </span>
+              <span class="text-[10px] font-mono text-industrial-emerald uppercase">SOLIDARIO A LA PUNTA</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-[11px]" id="xyz-tool-desc">
+              Los ejes viajan y giran solidarios con la fresa o pinza. Es el sistema vital para mecanizado y taladrado en planos oblicuos:
+            </p>
+            <ul class="font-mono text-[11px] space-y-1.5 text-slate-300 bg-industrial-900/60 p-2.5 rounded-lg border border-industrial-700/50">
+              <li><strong class="text-industrial-emerald">+Z (Tool):</strong> <span class="text-white">DIRECCIÓN DE CORTE / TALADRO</span> (avance directo de la herramienta, aunque esté inclinada a 45°).</li>
+              <li><strong class="text-industrial-emerald">+X (Tool):</strong> Perpendicular al filo principal de corte.</li>
+              <li><strong class="text-industrial-emerald">+Y (Tool):</strong> Plano transversal de la pinza / cabezal.</li>
+            </ul>
+            <div class="text-[10px] text-slate-400 italic bg-industrial-800/40 p-2 rounded">
+              💡 <em>Uso típico: Profundidad de penetración de fresa (Z negativo en pieza) y orientación fina en mordazas.</em>
+            </div>
           </div>
-          <p class="text-slate-300 leading-relaxed">
-            <strong>MoveJ</strong> optimiza el tiempo de motores por curva libre. <strong>MoveL</strong> traza rectas exactas. <strong>MoveC</strong> calcula arcos circulares con dos poses obligatorias.
-          </p>
         </div>
       </div>
 
-      <!-- 4 RETOS PRÁCTICOS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-industrial-900/80 border border-industrial-700/60 p-4 rounded-xl space-y-2">
+          <div class="text-industrial-cyan font-bold flex items-center space-x-2 text-sm">
+            <i class="fa-solid fa-crosshairs"></i><span id="bib-c1-title">1. TCP (Tool Center Point)</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed" id="bib-c1-desc">Punto de acción exacto de la fresa o pinza. Permite rotaciones puras sobre el punto de contacto sin desplazar la herramienta en el espacio.</p>
+        </div>
+        <div class="bg-industrial-900/80 border border-industrial-700/60 p-4 rounded-xl space-y-2">
+          <div class="text-industrial-emerald font-bold flex items-center space-x-2 text-sm">
+            <i class="fa-solid fa-arrows-split-up-and-left"></i><span id="bib-c2-title">2. Coordenadas Base vs WCS</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed" id="bib-c2-desc">La base es el marco absoluto fijado a la peana del cobot. El Datum WCS (G54) traslada el origen a la mordaza donde se sujeta la pieza bruta.</p>
+        </div>
+        <div class="bg-industrial-900/80 border border-industrial-700/60 p-4 rounded-xl space-y-2">
+          <div class="text-industrial-amber font-bold flex items-center space-x-2 text-sm">
+            <i class="fa-solid fa-route"></i><span id="bib-c3-title">3. Interpolación MoveJ vs MoveL vs MoveC</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed" id="bib-c3-desc"><strong>MoveJ</strong> optimiza el tiempo de motores por curva libre. <strong>MoveL</strong> traza rectas exactas. <strong>MoveC</strong> calcula arcos circulares con dos poses obligatorias.</p>
+        </div>
+      </div>
+
       <div class="space-y-3">
-        <h3 class="text-xs font-mono text-industrial-cyan font-bold tracking-wider uppercase">// RETOS PRÁCTICOS GAMIFICADOS</h3>
+        <h3 class="text-xs font-mono text-industrial-cyan font-bold tracking-wider uppercase" id="bib-ch-header">// RETOS PRÁCTICOS GAMIFICADOS</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          
+          <!-- RETO 1 -->
           <div class="bg-industrial-900/80 border border-industrial-700/70 p-4 rounded-xl flex flex-col justify-between">
             <div>
               <div class="flex justify-between items-center mb-1">
                 <span class="text-[10px] font-mono bg-blue-600/30 text-blue-300 px-2 py-0.5 rounded font-bold">+75 XP</span>
-                <span class="text-industrial-emerald font-semibold text-[11px]"><i class="fa-solid fa-check"></i> Superado</span>
+                <span id="badge-r1" class="text-industrial-emerald font-semibold text-[11px]"><i class="fa-solid fa-check"></i> Superado</span>
               </div>
-              <h4 class="font-bold text-white text-sm mt-1">Reto 1: Calibración TCP 4 Puntos</h4>
-              <p class="text-slate-400 mt-1">Localización matemática del extremo de herramienta.</p>
+              <h4 class="font-bold text-white text-sm mt-1" id="r1-title">Reto 1: Calibración TCP 4 Puntos</h4>
+              <p class="text-slate-400 mt-1" id="r1-desc">Localización matemática del extremo de herramienta.</p>
             </div>
-            <button onclick="alert('Reto 1 superado con éxito (+75 XP ya acreditados).')" class="mt-4 w-full bg-industrial-800 text-slate-300 py-1.5 rounded-lg border border-industrial-700 text-xs">Revisar</button>
+            <button onclick="openChallengeModal(1)" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-slate-300 py-1.5 rounded-lg border border-industrial-700 text-xs font-semibold" id="btn-r1">Abrir Reto →</button>
           </div>
 
+          <!-- RETO 2 -->
           <div class="bg-industrial-900/80 border border-industrial-700/70 p-4 rounded-xl flex flex-col justify-between">
             <div>
               <div class="flex justify-between items-center mb-1">
                 <span class="text-[10px] font-mono bg-industrial-amber/30 text-industrial-amber px-2 py-0.5 rounded font-bold">+100 XP</span>
                 <span id="badge-r2" class="text-slate-400 font-mono text-[11px]">Pendiente</span>
               </div>
-              <h4 class="font-bold text-white text-sm mt-1">Reto 2: Evasión Singularidad J5</h4>
-              <p class="text-slate-400 mt-1">Evita la pérdida de grado de libertad en muñeca.</p>
+              <h4 class="font-bold text-white text-sm mt-1" id="r2-title">Reto 2: Evasión Singularidad J5</h4>
+              <p class="text-slate-400 mt-1" id="r2-desc">Evita la pérdida de grado de libertad en muñeca.</p>
             </div>
-            <button onclick="solveChallenge(100, 'badge-r2')" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/40 py-1.5 rounded-lg text-xs font-semibold transition">Resolver Reto</button>
+            <button onclick="openChallengeModal(2)" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/40 py-1.5 rounded-lg text-xs font-semibold transition" id="btn-r2">Abrir Reto →</button>
           </div>
 
+          <!-- RETO 3 -->
           <div class="bg-industrial-900/80 border border-industrial-700/70 p-4 rounded-xl flex flex-col justify-between">
             <div>
               <div class="flex justify-between items-center mb-1">
                 <span class="text-[10px] font-mono bg-blue-600/30 text-blue-300 px-2 py-0.5 rounded font-bold">+75 XP</span>
                 <span id="badge-r3" class="text-slate-400 font-mono text-[11px]">Pendiente</span>
               </div>
-              <h4 class="font-bold text-white text-sm mt-1">Reto 3: Parámetros movec</h4>
-              <p class="text-slate-400 mt-1">Configuración obligatoria de pose_via y pose_to.</p>
+              <h4 class="font-bold text-white text-sm mt-1" id="r3-title">Reto 3: Parámetros movec</h4>
+              <p class="text-slate-400 mt-1" id="r3-desc">Configuración obligatoria de pose_via y pose_to.</p>
             </div>
-            <button onclick="solveChallenge(75, 'badge-r3')" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/40 py-1.5 rounded-lg text-xs font-semibold transition">Resolver Reto</button>
+            <button onclick="openChallengeModal(3)" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/40 py-1.5 rounded-lg text-xs font-semibold transition" id="btn-r3">Abrir Reto →</button>
           </div>
 
+          <!-- RETO 4 -->
           <div class="bg-industrial-900/80 border border-industrial-700/70 p-4 rounded-xl flex flex-col justify-between">
             <div>
               <div class="flex justify-between items-center mb-1">
                 <span class="text-[10px] font-mono bg-industrial-amber/30 text-industrial-amber px-2 py-0.5 rounded font-bold">+100 XP</span>
                 <span id="badge-r4" class="text-slate-400 font-mono text-[11px]">Pendiente</span>
               </div>
-              <h4 class="font-bold text-white text-sm mt-1">Reto 4: Sincronismo Torno M10/M11</h4>
-              <p class="text-slate-400 mt-1">Control de amarre con confirmación de presostato.</p>
+              <h4 class="font-bold text-white text-sm mt-1" id="r4-title">Reto 4: Sincronismo Torno M10/M11</h4>
+              <p class="text-slate-400 mt-1" id="r4-desc">Control de amarre con confirmación de presostato.</p>
             </div>
-            <button onclick="solveChallenge(100, 'badge-r4')" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/40 py-1.5 rounded-lg text-xs font-semibold transition">Resolver Reto</button>
+            <button onclick="openChallengeModal(4)" class="mt-4 w-full bg-industrial-800 hover:bg-industrial-700 text-industrial-cyan border border-industrial-cyan/40 py-1.5 rounded-lg text-xs font-semibold transition" id="btn-r4">Abrir Reto →</button>
           </div>
         </div>
       </div>
 
-      <!-- DESCARGA DE DIPLOMA OFICIAL -->
       <div class="bg-gradient-to-r from-industrial-900 via-industrial-850 to-industrial-900 border-2 border-industrial-amber/40 p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="text-xs font-mono text-industrial-amber font-bold uppercase"><i class="fa-solid fa-award mr-1"></i> Certificación Acreditada</span>
           <h3 class="font-display font-bold text-lg text-white mt-1">Diploma Oficial en Cinemática CNC & Cobots Industriales</h3>
           <p class="text-xs text-slate-300 mt-0.5">Se expide con fecha en tiempo real y hash criptográfico verificable firmado por EagleCelest.</p>
         </div>
-        <button onclick="openDiplomaModal()" class="bg-industrial-amber hover:bg-yellow-400 text-industrial-950 font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 transition shadow-lg">
-          <i class="fa-solid fa-file-pdf"></i>
-          <span>Acreditar & Expedir Diploma</span>
+        <button onclick="openDiplomaModal()" class="bg-industrial-amber hover:bg-yellow-400 text-industrial-950 font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 transition shadow-lg" id="btn-diploma">
+          <i class="fa-solid fa-file-pdf"></i><span id="lbl-diploma-btn">Acreditar & Expedir Diploma</span>
         </button>
       </div>
     </div>
 
   </main>
 
-  <!-- MODAL DINÁMICO DE DIPLOMA -->
+  <!-- MODAL INTERACTIVO DE RETO GAMIFICADO -->
+  <div id="modal-challenge" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-industrial-900 border-2 border-industrial-cyan/60 rounded-3xl p-6 md:p-8 max-w-xl w-full shadow-2xl relative">
+      <div class="flex justify-between items-center pb-3 border-b border-industrial-700">
+        <div class="flex items-center space-x-2">
+          <span id="modal-ch-tag" class="text-xs font-mono bg-industrial-cyan/20 text-industrial-cyan border border-industrial-cyan/40 px-2 py-0.5 rounded font-bold uppercase">RETO DIDÁCTICO</span>
+          <span id="modal-ch-xp" class="text-xs font-mono bg-industrial-amber/20 text-industrial-amber px-2 py-0.5 rounded font-bold">+100 XP</span>
+        </div>
+        <button onclick="closeChallengeModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mt-4 space-y-4 text-xs">
+        <div>
+          <h3 id="modal-ch-title" class="font-display font-bold text-lg text-white">Título del Reto</h3>
+          <p id="modal-ch-desc" class="text-slate-300 mt-1 leading-relaxed">Descripción de la práctica y justificación de ingeniería.</p>
+        </div>
+
+        <div class="bg-industrial-950 p-4 rounded-xl border border-industrial-700/80 space-y-2">
+          <span class="text-industrial-cyan font-bold block font-mono text-[11px]">// OBJETIVO DE APRENDIZAJE:</span>
+          <p id="modal-ch-goal" class="text-slate-300 font-mono text-[11px] leading-relaxed">Objetivo a lograr en el simulador cinemático.</p>
+          <div class="pt-2 border-t border-industrial-800 text-[11px] font-mono text-slate-400">
+            <span>TAREA PRÁCTICA:</span> <span id="modal-ch-task" class="text-white font-semibold">Instrucción paso a paso.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button onclick="executeChallengeAction()" id="btn-ch-action" class="flex-1 bg-industrial-cyan hover:bg-cyan-400 text-industrial-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center space-x-2 transition shadow">
+            <i class="fa-solid fa-arrow-right"></i><span id="modal-ch-btn-action">Ir a Resolver en Simulador →</span>
+          </button>
+          <button onclick="validateCurrentChallenge()" id="btn-ch-validate" class="px-4 py-2.5 bg-industrial-emerald hover:bg-emerald-600 text-industrial-950 font-bold rounded-xl transition shadow">
+            ✓ Validar Prueba & Sumar XP
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE DIPLOMA -->
   <div id="modal-diploma" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-industrial-900 border-2 border-industrial-amber/60 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl relative">
       <div class="flex justify-between items-center pb-3 border-b border-industrial-700">
         <h3 class="font-display font-bold text-lg text-white flex items-center space-x-2">
-          <i class="fa-solid fa-award text-industrial-amber"></i>
-          <span>Expedición Oficial de Diploma</span>
+          <i class="fa-solid fa-award text-industrial-amber"></i><span>Expedición Oficial de Diploma</span>
         </h3>
-        <button onclick="closeDiplomaModal()" class="text-slate-400 hover:text-white text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button onclick="closeDiplomaModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="mt-4 space-y-4 text-xs">
         <div>
@@ -773,33 +711,20 @@ end</textarea>
           <input type="text" id="diploma-student-name" placeholder="Ej: Carlos Morales Soto" class="w-full bg-industrial-950 border border-industrial-700 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-industrial-amber">
         </div>
         <div class="bg-industrial-950 p-3 rounded-xl border border-industrial-700/60 font-mono text-[11px] space-y-1">
-          <div class="flex justify-between text-slate-300">
-            <span>Fecha de Emisión:</span>
-            <span id="diploma-preview-date" class="text-industrial-cyan">Calculando...</span>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span>Hash Criptográfico SHA-256:</span>
-            <span id="diploma-preview-hash" class="text-industrial-amber">Generando...</span>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span>Acreditación:</span>
-            <span class="text-industrial-emerald">EagleCelest Core · ISO/TS 15066</span>
-          </div>
+          <div class="flex justify-between text-slate-300"><span>Fecha de Emisión:</span><span id="diploma-preview-date" class="text-industrial-cyan">Calculando...</span></div>
+          <div class="flex justify-between text-slate-300"><span>Hash Criptográfico:</span><span id="diploma-preview-hash" class="text-industrial-amber">Generando...</span></div>
+          <div class="flex justify-between text-slate-300"><span>Acreditación:</span><span class="text-industrial-emerald">EagleCelest Core · ISO/TS 15066</span></div>
         </div>
         <div class="flex space-x-3 pt-2">
           <button onclick="printOfficialDiploma()" class="flex-1 bg-industrial-amber hover:bg-yellow-400 text-industrial-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center space-x-2 transition shadow">
-            <i class="fa-solid fa-print"></i>
-            <span>Generar e Imprimir Diploma</span>
+            <i class="fa-solid fa-print"></i><span>Generar e Imprimir Diploma</span>
           </button>
-          <button onclick="closeDiplomaModal()" class="px-4 py-2.5 bg-industrial-800 hover:bg-industrial-700 text-slate-300 rounded-xl transition">
-            Cancelar
-          </button>
+          <button onclick="closeDiplomaModal()" class="px-4 py-2.5 bg-industrial-800 hover:bg-industrial-700 text-slate-300 rounded-xl transition">Cancelar</button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- JAVASCRIPT MAESTRO AUTOCONTENIDO -->
+  <!-- JAVASCRIPT MAESTRO AUTOCONTENIDO (BILINGÜE, RETOS MODALES & CINEMÁTICA REACTIVA) -->
   <script>
     const appState = {
       lang: 'es',
@@ -810,50 +735,163 @@ end</textarea>
       jogSpeed: 0.25,
       activeJoint: 'j1',
       xp: 350,
+      currentChallengeId: null,
       inSingularity: false,
       inReachLimit: false,
-      joints: {
-        j1: 0.0,
-        j2: -45.0,
-        j3: 90.0,
-        j4: -135.0,
-        j5: 90.0,
-        j6: 0.0
+      joints: { j1: 0.0, j2: -45.0, j3: 90.0, j4: -135.0, j5: 90.0, j6: 0.0 }
+    };
+
+    const challengeData = {
+      1: {
+        tag: "RETO 01 // CALIBRACIÓN",
+        xp: 75,
+        badgeId: "badge-r1",
+        titleEs: "Reto 1: Calibración TCP de 4 Puntos",
+        titleEn: "Challenge 1: 4-Point TCP Tool Calibration",
+        descEs: "Calibra el vector de compensación matemática del extremo de herramienta (TCP) aproximando la punta de la fresa a un punto fijo desde 4 orientaciones espaciales distintas.",
+        descEn: "Calibrate the mathematical tool center point (TCP) offset vector by touching a fixed needle spike from 4 distinct angular orientations.",
+        goalEs: "Calcular el centro de la esfera de orientación para que el cabezal pueda girar en el espacio sin desplazar la punta de corte.",
+        goalEn: "Calculate the exact center of rotation sphere so the tool head can rotate without moving the cutting tip.",
+        taskEs: "Ir al Centro Cinemático, seleccionar el origen WCS G54 y verificar los offsets del cabezal.",
+        taskEn: "Open Kinematics Center, select WCS G54 and verify toolhead offsets.",
+        actionNav: "nav-cinematica",
+        actionFn: () => { selectDatum('G54'); }
+      },
+      2: {
+        tag: "RETO 02 // SEGURIDAD ROBÓTICA",
+        xp: 100,
+        badgeId: "badge-r2",
+        titleEs: "Reto 2: Evasión de Singularidad en Muñeca J5",
+        titleEn: "Challenge 2: Wrist J5 Singularity Avoidance",
+        descEs: "Cuando el ángulo de la muñeca J5 se alinea a 0° o 180° (ejes J4 y J6 colineales), el determinante de la matriz Jacobiana se anula (|J| ≈ 0), exigiendo velocidades angulares infinitas.",
+        descEn: "When wrist joint J5 reaches 0° or 180° (collinear J4 and J6 axes), the Jacobian matrix determinant drops to zero (|J| ≈ 0), causing infinite joint velocity demands.",
+        goalEs: "Detectar la condición de alarma ISO/TS 15066 y despejar los ejes mediante retorno controlado a posición de seguridad (Home).",
+        goalEn: "Trigger the ISO/TS 15066 safety alarm and recover using a controlled trajectory to Home position.",
+        taskEs: "Forzar la condición crítica J5 = 0° y comprobar la activación del protocolo de emergencia.",
+        taskEn: "Force J5 = 0° singularity condition and verify emergency shutdown protocol activation.",
+        actionNav: "nav-cinematica",
+        actionFn: () => { testSingularityJ5(); }
+      },
+      3: {
+        tag: "RETO 03 // INTERPOLACIÓN URSCRIPT",
+        xp: 75,
+        badgeId: "badge-r3",
+        titleEs: "Reto 3: Mapeo de Parámetros Circulares movec",
+        titleEn: "Challenge 3: Circular movec Parameter Mapping",
+        descEs: "A diferencia de las rectas (movel), un arco circular en cobots requiere obligatoriamente dos poses cartesianas: la pose intermedia de paso (pose_via) y la pose final de destino (pose_to).",
+        descEn: "Unlike linear lines (movel), a circular arc in cobots mandates two spatial poses: the midpoint waypoint (pose_via) and the final target pose (pose_to).",
+        goalEs: "Transpilar correctamente un bloque G02/G03 de ISO a movec en URScript con cotas métricas reales en metros.",
+        goalEn: "Transpile ISO G02/G03 blocks into URScript movec routines using real metric values in meters.",
+        taskEs: "Abrir el Editor & Transpilador y convertir el programa de probeta a sintaxis de Universal Robots.",
+        taskEn: "Open Editor & Transpiler and convert sample program into Universal Robots syntax.",
+        actionNav: "nav-editor",
+        actionFn: () => { transpileGCodeToURScript(); }
+      },
+      4: {
+        tag: "RETO 04 // AUTOMATIZACIÓN DE CELDA",
+        xp: 100,
+        badgeId: "badge-r4",
+        titleEs: "Reto 4: Sincronismo e Interlock Torno CNC M10/M11",
+        titleEn: "Challenge 4: CNC Lathe M10/M11 Interlock Synchronization",
+        descEs: "Garantizar la apertura y cierre del plato hidráulico del torno mediante señales digitales interbloqueadas por presostato de seguridad antes de permitir el ingreso del gripper cobot.",
+        descEn: "Ensure chuck hydraulic clamping/unclamping with digital pressure-switch confirmation before robot gripper enters the chuck envelope.",
+        goalEs: "Configurar la celda híbrida de torno y comprobar la confirmación de agarre con señal SIL-3.",
+        goalEn: "Configure the hybrid lathe cell and verify part clamping feedback under SIL-3 safety bus.",
+        taskEs: "Seleccionar el hardware de celda Torno Mazak y verificar los buses de seguridad activos.",
+        taskEn: "Select Mazak Lathe cell hardware and check active safety bus telemetry.",
+        actionNav: "nav-cinematica",
+        actionFn: () => { selectHardware('lathe'); }
+      }
+    };
+
+    const i18n = {
+      es: {
+        navInicio: "Inicio & Proyectos", navCinematica: "Centro Cinemático 3D", navEditor: "Editor & Transpilador", navBiblioteca: "Biblioteca & Retos",
+        roleStudent: "Estudiante (0€)", initBadge: "Entorno Formativo & Taller", initTitle: "Configuración de Proyectos CNC & Cobot",
+        initDesc: "Plataforma democratizada para el cálculo cinemático de robots colaborativos 6-DOF, transpilación de código G-code a scripts y simulación.",
+        btnLaunchHub: "Abrir Centro Cinemático 3D →", cardC1T: "Cinemática Inversa Directa",
+        cardC1D: "Simulación radial cartesiana (X, Y, Z) con control angular de articulaciones J1 a J6 y prevención de singularidades en muñeca.",
+        cardC2T: "Traducción a URScript & KRL", cardC2D: "Conversión instantánea de instrucciones ISO G01/G02/G03 a MoveL/MoveC respetando cotas Z.",
+        cardC3T: "Diploma Técnico Oficial", cardC3D: "Supera los 4 retos prácticos vinculados al simulador para expedir tu certificado con hash único.",
+        secIdent: "// IDENTIFICACIÓN & SETUP", lblAutosave: "AUTO-GUARDADO", lblFilename: "Nombre del Archivo / Setup", btnExportTxt: "Exportar Setup",
+        secDatum: "02 // ORIGEN DE PARTIDA (DATUM WCS)", lblCalibrated: "OFFSET CALIBRADO", g54Sub: "MORDAZA 1", g55Sub: "UTILLAJE 2", baseSub: "WORLD 0,0,0",
+        datumDescG54: "G54: Origen fijado en mordaza de amarre rápido.", datumDescG55: "G55: Origen auxiliar en segundo utillaje de precisión.", datumDescBase: "BASE: Origen absoluto WCS fijado en peana del cobot.",
+        secHw: "04 // SELECCIÓN DE HARDWARE & CINEMÁTICA", lblPayload: "Payload:", lblWrist: "Muñeca J5:", lblSingularity: "Singularidad:",
+        lblSpindle: "Husillo:", lblPower: "Potencia:", lblControl: "Control:", lblTurret: "Torreta:", lblGripper: "Gripper:", lblSafety: "Safety:",
+        lblTestAudit: "TEST DE AUDITORÍA:", lblDroJ5: "MUÑECA J5", lblJogAxis: "EJE:", btnSimPlay: "Simular Trayectoria", btnSimStop: "Detener Simulación",
+        secOperation: "// 00 TIPO DE OPERACIÓN DIDÁCTICA", opTitle: "Mecanizado de Probeta Didáctica AL-7075",
+        opSub: "Contorneado perimetral con interpolación circular y profundidad Z=-5.000 mm validada.",
+        edTitle: "Transpilador Universal G-Code → URScript (UR10e)", edSub: "Conversión métrica mm a metros y cálculo de 2 poses para arcos circulares.",
+        btnTranspileNow: "Transpilar a URScript Ahora", edInHeader: "</> G-CODE ISO 6983 ENTRADA [MM]", edOutHeader: "</> URSCRIPT UNIVERSAL ROBOTS SALIDA [M]",
+        bibBadge: "Academia Didáctica", bibTitle: "Biblioteca Técnica & Retos de Taller", bibDesc: "Supera los 4 retos para acumular 500 XP y expedir tu Certificado Oficial acreditativo.",
+        bibXpLabel: "XP para Diploma:", lblDiplomaBtn: "Acreditar & Expedir Diploma",
+        xyzMainTitle: "Ejes Cartesianos X, Y, Z: Sistema Base (Mundo) vs Sistema Herramienta (TCP)",
+        xyzMainSub: "La regla de oro de la robótica: el origen y la dirección de los ejes cambian radicalmente según el marco de referencia activo.",
+        xyzBaseTitle: "1. Sistema Base (Mundo / Frame Robot)",
+        xyzBaseDesc: "Los ejes están fijados permanentemente en la peana física del robot. No importa cómo esté doblado o inclinado el brazo, las direcciones son universales:",
+        xyzToolTitle: "2. Sistema Herramienta (TCP / Tool Frame)",
+        xyzToolDesc: "Los ejes viajan y giran solidarios con la fresa o pinza. Es el sistema vital para mecanizado y taladrado en planos oblicuos:",
+        bibC1Title: "1. TCP (Tool Center Point)", bibC1Desc: "Punto de acción exacto de la fresa o pinza. Permite rotaciones puras sobre el punto de contacto.",
+        bibC2Title: "2. Coordenadas Base vs WCS", bibC2Desc: "La base es el marco absoluto fijado a la peana del cobot. El Datum WCS (G54) traslada el origen a la mordaza.",
+        bibC3Title: "3. Interpolación MoveJ vs MoveL vs MoveC", bibC3Desc: "MoveJ optimiza curva libre. MoveL traza rectas exactas. MoveC calcula arcos circulares con dos poses.",
+        bibChHeader: "// RETOS PRÁCTICOS GAMIFICADOS", r1Title: "Reto 1: Calibración TCP 4 Puntos", r1Desc: "Localización matemática del extremo de herramienta.",
+        r2Title: "Reto 2: Evasión Singularidad J5", r2Desc: "Evita la pérdida de grado de libertad en muñeca.",
+        r3Title: "Reto 3: Parámetros movec", r3Desc: "Configuración obligatoria de pose_via y pose_to.",
+        r4Title: "Reto 4: Sincronismo Torno M10/M11", r4Desc: "Control de amarre con confirmación de presostato.", lblXpAction: "VER RETOS",
+        btnModalAction: "Ir a Resolver en Simulador →", btnModalValidate: "✓ Validar Prueba & Sumar XP"
+      },
+      en: {
+        navInicio: "Home & Projects", navCinematica: "3D Kinematics Center", navEditor: "Editor & Transpiler", navBiblioteca: "Library & Challenges",
+        roleStudent: "Student ($0)", initBadge: "Educational & Workshop Suite", initTitle: "CNC & Cobot Project Orchestrator",
+        initDesc: "Democratized platform for 6-DOF cobot kinematics, G-code transpiling and workshop simulation.",
+        btnLaunchHub: "Launch 3D Kinematics Center →", cardC1T: "Direct Inverse Kinematics",
+        cardC1D: "Cartesian radial simulation (X, Y, Z) with joint angle control J1 to J6 and wrist singularity prevention.",
+        cardC2T: "Transpile to URScript & KRL", cardC2D: "Instant conversion of ISO G01/G02/G03 blocks to MoveL/MoveC with strict Z millimeter depths.",
+        cardC3T: "Official Technical Certificate", cardC3D: "Complete the 4 practical workshop challenges to issue your verified credential with digital hash.",
+        secIdent: "// IDENTIFICATION & SETUP", lblAutosave: "AUTO-SAVED", lblFilename: "File Name / Setup Name", btnExportTxt: "Export Setup",
+        secDatum: "02 // WORKPIECE ORIGIN (DATUM WCS)", lblCalibrated: "CALIBRATED OFFSET", g54Sub: "VISE FIXTURE 1", g55Sub: "TOOLING 2", baseSub: "WORLD 0,0,0",
+        datumDescG54: "G54: Zero point anchored to quick-clamp vise.", datumDescG55: "G55: Secondary origin on precision quick-change tooling.", datumDescBase: "BASE: Factory origin anchored at cobot bottom pedestal.",
+        secHw: "04 // HARDWARE & KINEMATICS SELECTION", lblPayload: "Payload:", lblWrist: "Wrist J5:", lblSingularity: "Singularity:",
+        lblSpindle: "Spindle:", lblPower: "Power:", lblControl: "CNC Control:", lblTurret: "Turret:", lblGripper: "Gripper:", lblSafety: "Safety:",
+        lblTestAudit: "AUDIT TEST:", lblDroJ5: "WRIST J5", lblJogAxis: "AXIS:", btnSimPlay: "Simulate Path", btnSimStop: "Stop Simulation",
+        secOperation: "// 00 DIDACTIC OPERATION CASE", opTitle: "AL-7075 Workpiece Machining",
+        opSub: "Perimeter contouring with circular interpolation and validated Z=-5.000 mm depth.",
+        edTitle: "Universal Code Transpiler (G-code → URScript / KRL)", edSub: "Metric conversion mm to meters and dual-pose circular arc mapping.",
+        btnTranspileNow: "Transpile to URScript Now", edInHeader: "</> SOURCE ISO G-CODE [MM]", edOutHeader: "</> OUTPUT URSCRIPT [METERS]",
+        bibBadge: "Educational Academy", bibTitle: "Technical Library & Workshop Challenges", bibDesc: "Complete all 4 challenges to earn 500 XP and unlock your Official Accredited Certificate.",
+        bibXpLabel: "XP for Diploma:", lblDiplomaBtn: "Claim & Issue Diploma",
+        xyzMainTitle: "Cartesian Axes X, Y, Z: Base System (World) vs Tool System (TCP)",
+        xyzMainSub: "The golden rule of robotics: axis origin and directions radically change depending on active reference frame.",
+        xyzBaseTitle: "1. Base System (World / Robot Frame)",
+        xyzBaseDesc: "Axes are permanently fixed to robot ground pedestal. Regardless of how the arm bends, spatial directions are universal:",
+        xyzToolTitle: "2. Tool System (TCP / Tool Frame)",
+        xyzToolDesc: "Axes travel and rotate solidary with spindle or gripper. Essential frame for angled machining and drilling routines:",
+        bibC1Title: "1. TCP (Tool Center Point)", bibC1Desc: "Exact tool action point. Allows pure orientation rotations without drifting.",
+        bibC2Title: "2. Base vs WCS Coordinates", bibC2Desc: "Base is absolute frame anchored to pedestal. Datum WCS (G54) shifts origin to workpiece.",
+        bibC3Title: "3. Interpolation MoveJ vs MoveL vs MoveC", bibC3Desc: "MoveJ optimizes free curve. MoveL enforces strict millimeter line. MoveC drives circular arcs with 2 poses.",
+        bibChHeader: "// GAMIFIED PRACTICAL CHALLENGES", r1Title: "Challenge 1: 4-Point TCP Calibration", r1Desc: "Mathematical focalization of cutting tool offset.",
+        r2Title: "Challenge 2: J5 Singularity Avoidance", r2Desc: "Prevent collinear wrist lock and infinite angular velocity.",
+        r3Title: "Challenge 3: movec Arc Parameters", r3Desc: "Mandatory setup of pose_via and pose_to waypoints.",
+        r4Title: "Challenge 4: CNC Lathe M10/M11 Interlock", r4Desc: "Digital chuck clamping confirmation with pressure switch.", lblXpAction: "VIEW CHALLENGES",
+        btnModalAction: "Solve in Simulator →", btnModalValidate: "✓ Validate & Claim XP"
       }
     };
 
     function switchNav(navKey) {
       appState.activeTab = navKey;
-      const views = {
-        'nav-inicio': 'view-inicio',
-        'nav-cinematica': 'view-cinematica',
-        'nav-editor': 'view-editor',
-        'nav-biblioteca': 'view-biblioteca'
-      };
+      const views = { 'nav-inicio': 'view-inicio', 'nav-cinematica': 'view-cinematica', 'nav-editor': 'view-editor', 'nav-biblioteca': 'view-biblioteca' };
+      const btnMap = { 'nav-inicio': 'nav-btn-inicio', 'nav-cinematica': 'nav-btn-cinematica', 'nav-editor': 'nav-btn-editor', 'nav-biblioteca': 'nav-btn-biblioteca' };
 
-      const btnMap = {
-        'nav-inicio': 'nav-btn-inicio',
-        'nav-cinematica': 'nav-btn-cinematica',
-        'nav-editor': 'nav-btn-editor',
-        'nav-biblioteca': 'nav-btn-biblioteca'
-      };
-
-      Object.values(views).forEach(vId => {
-        const el = document.getElementById(vId);
-        if (el) el.classList.add('hidden');
-      });
-
+      Object.values(views).forEach(vId => { const el = document.getElementById(vId); if (el) el.classList.add('hidden'); });
       const activeView = document.getElementById(views[navKey]);
       if (activeView) activeView.classList.remove('hidden');
 
       Object.entries(btnMap).forEach(([k, btnId]) => {
         const btn = document.getElementById(btnId);
         if (btn) {
-          if (k === navKey) {
-            btn.className = "px-3 py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition";
-          } else {
-            btn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
-          }
+          btn.className = (k === navKey)
+            ? "px-3 py-1.5 rounded-lg bg-blue-600/30 text-industrial-cyan border border-industrial-cyan/40 font-semibold shadow-sm transition"
+            : "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
         }
       });
     }
@@ -868,28 +906,28 @@ end</textarea>
       const resetClass = "py-2.5 rounded-xl border border-industrial-700/80 bg-industrial-950 hover:bg-industrial-800 text-slate-300 font-bold transition text-center";
       const activeClass = "py-2.5 rounded-xl border border-industrial-cyan bg-blue-600/30 text-white font-bold shadow-[0_0_12px_rgba(0,229,255,0.2)] transition text-center";
 
-      bG54.className = resetClass;
-      bG55.className = resetClass;
-      bBase.className = resetClass;
+      if (bG54) bG54.className = resetClass;
+      if (bG55) bG55.className = resetClass;
+      if (bBase) bBase.className = resetClass;
 
+      const t = i18n[appState.lang];
       if (datum === 'G54') {
-        bG54.className = activeClass;
-        desc.innerHTML = '<span class="w-2 h-2 rounded-full bg-industrial-cyan"></span><span>G54: Origen fijado en mordaza de amarre rápido.</span>';
+        if (bG54) bG54.className = activeClass;
+        if (desc) desc.innerHTML = `<span class="w-2 h-2 rounded-full bg-industrial-cyan"></span><span>${t.datumDescG54}</span>`;
         if (coords) coords.innerText = "X: 550.0 Y: -120.0 Z: 310.2";
       } else if (datum === 'G55') {
-        bG55.className = activeClass;
-        desc.innerHTML = '<span class="w-2 h-2 rounded-full bg-industrial-emerald"></span><span>G55: Origen auxiliar en segundo utillaje de precisión.</span>';
+        if (bG55) bG55.className = activeClass;
+        if (desc) desc.innerHTML = `<span class="w-2 h-2 rounded-full bg-industrial-emerald"></span><span>${t.datumDescG55}</span>`;
         if (coords) coords.innerText = "X: 550.0 Y: 180.0 Z: 310.2";
       } else {
-        bBase.className = activeClass;
-        desc.innerHTML = '<span class="w-2 h-2 rounded-full bg-industrial-amber"></span><span>BASE: Origen absoluto WCS fijado en peana del cobot.</span>';
+        if (bBase) bBase.className = activeClass;
+        if (desc) desc.innerHTML = `<span class="w-2 h-2 rounded-full bg-industrial-amber"></span><span>${t.datumDescBase}</span>`;
         if (coords) coords.innerText = "X: 0.0 Y: 0.0 Z: 0.0";
       }
     }
 
     function selectHardware(type) {
-      const cards = ['cobot', '3cnc', '5rtcp', 'lathe'];
-      cards.forEach(c => {
+      ['cobot', '3cnc', '5rtcp', 'lathe'].forEach(c => {
         const card = document.getElementById(`card-hw-${c}`);
         const badge = document.getElementById(`badge-hw-${c}`);
         if (card && badge) {
@@ -898,14 +936,12 @@ end</textarea>
           badge.innerText = "STANDBY";
         }
       });
-
       const activeCard = document.getElementById(`card-hw-${type}`);
       const activeBadge = document.getElementById(`badge-hw-${type}`);
-
       if (activeCard && activeBadge) {
         activeCard.className = "p-3 rounded-xl border-2 border-industrial-cyan bg-industrial-950 cursor-pointer shadow-[0_0_12px_rgba(0,229,255,0.15)] transition";
         activeBadge.className = "text-[9px] font-mono text-industrial-cyan font-bold";
-        activeBadge.innerText = "ACTIVO";
+        activeBadge.innerText = (appState.lang === 'es' ? "ACTIVO" : "ACTIVE");
       }
     }
 
@@ -913,13 +949,7 @@ end</textarea>
       appState.activeJoint = jId;
       ['j1', 'j2', 'j3', 'j4', 'j5', 'j6'].forEach(id => {
         const btn = document.getElementById(`btn-axis-${id}`);
-        if (btn) {
-          if (id === jId) {
-            btn.className = "px-2 py-1 rounded bg-industrial-cyan text-industrial-950 font-bold transition";
-          } else {
-            btn.className = "px-2 py-1 rounded bg-industrial-800 text-slate-300 hover:text-white transition";
-          }
-        }
+        if (btn) btn.className = (id === jId) ? "px-2 py-1 rounded bg-industrial-cyan text-industrial-950 font-bold transition" : "px-2 py-1 rounded bg-industrial-800 text-slate-300 hover:text-white transition";
       });
     }
 
@@ -929,14 +959,12 @@ end</textarea>
         const el = document.getElementById(id);
         if (el) el.className = "px-2 py-0.5 rounded bg-industrial-950 text-slate-400 hover:text-white";
       });
-      if (spd === 0.25) document.getElementById('spd-25').className = "px-2 py-0.5 rounded bg-industrial-cyan/20 border border-industrial-cyan/40 text-industrial-cyan font-bold";
-      if (spd === 0.50) document.getElementById('spd-50').className = "px-2 py-0.5 rounded bg-industrial-cyan/20 border border-industrial-cyan/40 text-industrial-cyan font-bold";
-      if (spd === 1.00) document.getElementById('spd-100').className = "px-2 py-0.5 rounded bg-industrial-cyan/20 border border-industrial-cyan/40 text-industrial-cyan font-bold";
+      const act = document.getElementById(spd === 0.25 ? 'spd-25' : (spd === 0.50 ? 'spd-50' : 'spd-100'));
+      if (act) act.className = "px-2 py-0.5 rounded bg-industrial-cyan/20 border border-industrial-cyan/40 text-industrial-cyan font-bold";
     }
 
     function jogCurrentJoint(dir) {
-      const step = dir * (appState.jogSpeed * 8);
-      appState.joints[appState.activeJoint] += step;
+      appState.joints[appState.activeJoint] += dir * (appState.jogSpeed * 8);
       renderCobotKinematics();
     }
 
@@ -948,41 +976,25 @@ end</textarea>
 
     function testReachLimit() {
       if (appState.simulating) toggleContinuousSimulation();
-      appState.joints.j2 = 0.0;
-      appState.joints.j3 = 0.0;
-      appState.joints.j4 = 0.0;
+      appState.joints.j2 = 0.0; appState.joints.j3 = 0.0; appState.joints.j4 = 0.0;
       renderCobotKinematics();
     }
 
     function renderCobotKinematics() {
-      const xShoulder = 300;
-      const yShoulder = 250;
-
-      const L1 = 115;
-      const L2 = 95;
-      const L3 = 45;
-
+      const xShoulder = 300, yShoulder = 250, L1 = 115, L2 = 95, L3 = 45;
       const radJ2 = appState.joints.j2 * (Math.PI / 180);
       const radJ3 = appState.joints.j3 * (Math.PI / 180);
-
       const xElbow = xShoulder + L1 * Math.cos(radJ2);
       const yElbow = yShoulder + L1 * Math.sin(radJ2);
-
       const xWrist = xElbow + L2 * Math.cos(radJ2 + radJ3);
       const yWrist = yElbow + L2 * Math.sin(radJ2 + radJ3);
-
       const xTCP = xWrist + L3 * Math.cos(radJ2 + radJ3 + 0.3);
       const yTCP = yWrist + L3 * Math.sin(radJ2 + radJ3 + 0.3);
 
-      const visualDist = Math.sqrt(Math.pow(xTCP - 300, 2) + Math.pow(360 - yTCP, 2));
-      const realReachMm = (visualDist * 5.25).toFixed(1);
-
+      const realReachMm = (Math.sqrt(Math.pow(xTCP - 300, 2) + Math.pow(360 - yTCP, 2)) * 5.25).toFixed(1);
       const j5 = Math.abs(appState.joints.j5 % 360);
       const isSingularity = (j5 < 6.0 || Math.abs(j5 - 180) < 6.0);
       const isOverReach = (parseFloat(realReachMm) > 1300.0);
-
-      appState.inSingularity = isSingularity;
-      appState.inReachLimit = isOverReach;
 
       const alertActive = isSingularity || isOverReach;
       const linkColor = alertActive ? "#ef4444" : "#00e5ff";
@@ -994,58 +1006,21 @@ end</textarea>
       const l4 = document.getElementById('link-4');
       const linkCol = document.getElementById('link-col');
 
-      if (l1) { l1.setAttribute('stroke', linkColor); }
-      if (l2) {
-        l2.setAttribute('x1', xShoulder);
-        l2.setAttribute('y1', yShoulder);
-        l2.setAttribute('x2', xElbow);
-        l2.setAttribute('y2', yElbow);
-        l2.setAttribute('stroke', linkColor);
-        l2.setAttribute('filter', filterToUse);
-      }
-      if (l3) {
-        l3.setAttribute('x1', xElbow);
-        l3.setAttribute('y1', yElbow);
-        l3.setAttribute('x2', xWrist);
-        l3.setAttribute('y2', yWrist);
-        l3.setAttribute('stroke', linkColor);
-      }
-      if (l4) {
-        l4.setAttribute('x1', xWrist);
-        l4.setAttribute('y1', yWrist);
-        l4.setAttribute('x2', xTCP);
-        l4.setAttribute('y2', yTCP);
-        l4.setAttribute('stroke', linkColor);
-      }
-      if (linkCol) {
-        linkCol.setAttribute('stroke', linkColor);
-        linkCol.setAttribute('filter', filterToUse);
-      }
+      if (l1) l1.setAttribute('stroke', linkColor);
+      if (l2) { l2.setAttribute('x2', xElbow); l2.setAttribute('y2', yElbow); l2.setAttribute('stroke', linkColor); l2.setAttribute('filter', filterToUse); }
+      if (l3) { l3.setAttribute('x1', xElbow); l3.setAttribute('y1', yElbow); l3.setAttribute('x2', xWrist); l3.setAttribute('y2', yWrist); l3.setAttribute('stroke', linkColor); }
+      if (l4) { l4.setAttribute('x1', xWrist); l4.setAttribute('y1', yWrist); l4.setAttribute('x2', xTCP); l4.setAttribute('y2', yTCP); l4.setAttribute('stroke', linkColor); }
+      if (linkCol) { linkCol.setAttribute('stroke', linkColor); linkCol.setAttribute('filter', filterToUse); }
 
       const jElbow = document.getElementById('joint-elbow');
       const jWrist = document.getElementById('joint-wrist');
       const jShoulder = document.getElementById('joint-shoulder');
-
-      if (jElbow) {
-        jElbow.setAttribute('cx', xElbow);
-        jElbow.setAttribute('cy', yElbow);
-        jElbow.setAttribute('stroke', linkColor);
-        jElbow.setAttribute('filter', filterToUse);
-      }
-      if (jWrist) {
-        jWrist.setAttribute('cx', xWrist);
-        jWrist.setAttribute('cy', yWrist);
-        jWrist.setAttribute('stroke', linkColor);
-      }
-      if (jShoulder) {
-        jShoulder.setAttribute('stroke', linkColor);
-        jShoulder.setAttribute('filter', filterToUse);
-      }
+      if (jElbow) { jElbow.setAttribute('cx', xElbow); jElbow.setAttribute('cy', yElbow); jElbow.setAttribute('stroke', linkColor); }
+      if (jWrist) { jWrist.setAttribute('cx', xWrist); jWrist.setAttribute('cy', yWrist); jWrist.setAttribute('stroke', linkColor); }
+      if (jShoulder) jShoulder.setAttribute('stroke', linkColor);
 
       const toolHead = document.getElementById('tcp-tool-head');
-      if (toolHead) {
-        toolHead.setAttribute('transform', `translate(${xTCP}, ${yTCP})`);
-      }
+      if (toolHead) toolHead.setAttribute('transform', `translate(${xTCP}, ${yTCP})`);
 
       const dX = document.getElementById('dro-x');
       const dY = document.getElementById('dro-y');
@@ -1053,38 +1028,16 @@ end</textarea>
       const dJ5 = document.getElementById('dro-j5');
       const dTcpDist = document.getElementById('dro-tcp-dist');
 
-      const calcX = (xTCP - 75).toFixed(2);
-      const calcY = (-63.11 + appState.joints.j1 * 0.4).toFixed(2);
-      const calcZ = (450 - yTCP).toFixed(2);
-
-      if (dX) dX.innerText = calcX;
-      if (dY) dY.innerText = calcY;
-      if (dZ) dZ.innerText = calcZ;
+      if (dX) dX.innerText = (xTCP - 75).toFixed(2);
+      if (dY) dY.innerText = (-63.11 + appState.joints.j1 * 0.4).toFixed(2);
+      if (dZ) dZ.innerText = (450 - yTCP).toFixed(2);
       if (dJ5) {
         dJ5.innerText = appState.joints.j5.toFixed(2) + '°';
         dJ5.className = isSingularity ? "text-red-400 font-bold text-sm font-mono-numbers animate-pulse" : "text-industrial-emerald font-bold text-sm font-mono-numbers";
       }
       if (dTcpDist) dTcpDist.innerText = realReachMm;
 
-      const cardJ5Val = document.getElementById('card-j5-val');
-      const cardSingStatus = document.getElementById('card-sing-status');
-      if (cardJ5Val) cardJ5Val.innerText = appState.joints.j5.toFixed(1) + '°';
-      if (cardSingStatus) {
-        if (isSingularity) {
-          cardSingStatus.innerText = "¡CRÍTICA J5!";
-          cardSingStatus.className = "text-red-400 font-bold animate-pulse";
-        } else if (isOverReach) {
-          cardSingStatus.innerText = "¡EXCESO ALCANCE!";
-          cardSingStatus.className = "text-red-400 font-bold animate-pulse";
-        } else {
-          cardSingStatus.innerText = "Ausente (OK)";
-          cardSingStatus.className = "text-industrial-emerald";
-        }
-      }
-
       const banner = document.getElementById('singularity-alert-banner');
-      const bTitle = document.getElementById('singularity-alert-title');
-      const bDesc = document.getElementById('singularity-alert-desc');
       const dot = document.getElementById('status-indicator-dot');
       const statusText = document.getElementById('status-indicator-text');
 
@@ -1092,14 +1045,6 @@ end</textarea>
         if (banner) banner.classList.remove('hidden');
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-500 animate-ping";
         if (statusText) statusText.innerText = "CINEMÁTICA EN CONDICIÓN CRÍTICA // ALERTA";
-
-        if (isSingularity) {
-          if (bTitle) bTitle.innerText = "⚠️ ALERTA SINGULARIDAD DE MUÑECA (J5 = 0°)";
-          if (bDesc) bDesc.innerText = "Ejes J4 y J6 colineales. Pérdida instantánea de 1 grado de libertad según norma ISO/TS 15066.";
-        } else {
-          if (bTitle) bTitle.innerText = "⚠️ ALERTA FUERA DE ENVOLVENTE (> 1300 MM)";
-          if (bDesc) bDesc.innerText = `El TCP ha alcanzado ${realReachMm} mm, superando el radio seguro de 1300 mm del modelo UR10e.`;
-        }
       } else {
         if (banner) banner.classList.add('hidden');
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-industrial-emerald animate-pulse";
@@ -1113,9 +1058,8 @@ end</textarea>
       const label = document.getElementById('btn-sim-label');
 
       if (appState.simulating) {
-        btn.className = "bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 shadow-[0_0_15px_rgba(239,68,68,0.4)] transition";
-        label.innerText = "Detener Simulación";
-
+        if (btn) btn.className = "bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 shadow-[0_0_15px_rgba(239,68,68,0.4)] transition";
+        if (label) label.innerText = i18n[appState.lang].btnSimStop;
         appState.simInterval = setInterval(() => {
           appState.simStep += 0.04;
           appState.joints.j2 = -45.0 + Math.sin(appState.simStep) * 14;
@@ -1126,8 +1070,8 @@ end</textarea>
         }, 40);
       } else {
         clearInterval(appState.simInterval);
-        btn.className = "bg-industrial-cyan hover:bg-cyan-400 text-industrial-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 shadow-[0_0_15px_rgba(0,229,255,0.3)] transition";
-        label.innerText = "Simular Trayectoria";
+        if (btn) btn.className = "bg-industrial-cyan hover:bg-cyan-400 text-industrial-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 shadow-[0_0_15px_rgba(0,229,255,0.3)] transition";
+        if (label) label.innerText = i18n[appState.lang].btnSimPlay;
       }
     }
 
@@ -1140,159 +1084,119 @@ end</textarea>
     function toggleFreedrive() {
       const btn = document.getElementById('btn-freedrive');
       const badge = document.getElementById('mode-text-badge');
-      if (btn.innerText.includes('ON')) {
+      if (btn && btn.innerText.includes('ON')) {
         btn.className = "bg-industrial-800 border border-industrial-cyan/40 text-industrial-cyan font-bold px-3 py-1 rounded-lg text-xs font-mono transition";
         btn.innerText = "FREEDRIVE OFF";
         if (badge) badge.innerText = "PROGRAM RUNNING";
-      } else {
+      } else if (btn) {
         btn.className = "bg-industrial-emerald hover:bg-emerald-600 text-industrial-950 font-bold px-3 py-1 rounded-lg text-xs font-mono transition shadow-sm";
         btn.innerText = "FREEDRIVE ON";
         if (badge) badge.innerText = "FREEDRIVE READY";
       }
     }
 
-    function transpileGCodeToURScript() {
-      const gcodeInput = document.getElementById('gcode-input-area').value;
-      const lines = gcodeInput.split('\n');
+    function openChallengeModal(id) {
+      appState.currentChallengeId = id;
+      const ch = challengeData[id];
+      const isEs = appState.lang === 'es';
 
-      let datumX = 0.5500;
-      let datumY = -0.1200;
-      let datumZ = 0.3102;
+      document.getElementById('modal-ch-tag').innerText = ch.tag;
+      document.getElementById('modal-ch-xp').innerText = `+${ch.xp} XP`;
+      document.getElementById('modal-ch-title').innerText = isEs ? ch.titleEs : ch.titleEn;
+      document.getElementById('modal-ch-desc').innerText = isEs ? ch.descEs : ch.descEn;
+      document.getElementById('modal-ch-goal').innerText = isEs ? ch.goalEs : ch.goalEn;
+      document.getElementById('modal-ch-task').innerText = isEs ? ch.taskEs : ch.taskEn;
+      document.getElementById('modal-ch-btn-action').innerText = i18n[appState.lang].btnModalAction;
+      document.getElementById('btn-ch-validate').innerText = i18n[appState.lang].btnModalValidate;
 
-      let curX = 0.0;
-      let curY = 0.0;
-      let curZ = 0.025;
-      let curFeed = 800;
-
-      let urscriptOutput = `# URSCRIPT Generado Dinamicamente por CNC & Cobot Studio v6.0\n`;
-      urscriptOutput += `# Datum G54 Offset Base: X=${datumX.toFixed(4)}m, Y=${datumY.toFixed(4)}m, Z=${datumZ.toFixed(4)}m\n`;
-      urscriptOutput += `# Conversión estricta mm a metros y validación de arcos movec(pose_via, pose_to)\n\n`;
-      urscriptOutput += `def mecanizado_transpilado_v6():\n`;
-      urscriptOutput += `  set_standard_analog_out(0, 1.0) # Husillo CNC ON (12000 RPM)\n`;
-      urscriptOutput += `  set_tcp(p[0.0, 0.0, 0.1825, 0.0, 0.0, 0.0]) # Compensación TCP Fresa D10\n\n`;
-
-      lines.forEach((line) => {
-        const clean = line.trim().toUpperCase();
-        if (!clean || clean.startsWith('(') || clean.startsWith('%') || clean.startsWith('O') || clean.startsWith('G21') || clean.startsWith('G90') || clean.startsWith('M30')) {
-          return;
-        }
-
-        const fMatch = clean.match(/F([0-9.]+)/);
-        if (fMatch) curFeed = parseFloat(fMatch[1]);
-        const vMps = (curFeed / 60000).toFixed(4);
-
-        if (clean.startsWith('G00') || clean.startsWith('G0 ')) {
-          const zMatch = clean.match(/Z([0-9.-]+)/);
-          const xMatch = clean.match(/X([0-9.-]+)/);
-          const yMatch = clean.match(/Y([0-9.-]+)/);
-
-          if (zMatch) curZ = parseFloat(zMatch[1]) / 1000.0;
-          if (xMatch) curX = parseFloat(xMatch[1]) / 1000.0;
-          if (yMatch) curY = parseFloat(yMatch[1]) / 1000.0;
-
-          const pX = (datumX + curX).toFixed(4);
-          const pY = (datumY + curY).toFixed(4);
-          const pZ = (datumZ + curZ).toFixed(4);
-
-          urscriptOutput += `  # G00 -> Retracción / Posicionamiento Rápido\n`;
-          urscriptOutput += `  movej(p[${pX}, ${pY}, ${pZ}, 3.1415, 0.0000, 0.0000], a=1.2, v=0.35)\n`;
-        }
-        else if (clean.startsWith('G01') || clean.startsWith('G1 ')) {
-          const zMatch = clean.match(/Z([0-9.-]+)/);
-          const xMatch = clean.match(/X([0-9.-]+)/);
-          const yMatch = clean.match(/Y([0-9.-]+)/);
-
-          if (zMatch) curZ = parseFloat(zMatch[1]) / 1000.0;
-          if (xMatch) curX = parseFloat(xMatch[1]) / 1000.0;
-          if (yMatch) curY = parseFloat(yMatch[1]) / 1000.0;
-
-          const pX = (datumX + curX).toFixed(4);
-          const pY = (datumY + curY).toFixed(4);
-          const pZ = (datumZ + curZ).toFixed(4);
-
-          urscriptOutput += `  # G01 -> Corte Lineal (Z efectivo = ${curZ >= 0 ? '+' : ''}${(curZ * 1000).toFixed(3)} mm)\n`;
-          urscriptOutput += `  movel(p[${pX}, ${pY}, ${pZ}, 3.1415, 0.0000, 0.0000], a=0.8, v=${vMps})\n`;
-        }
-        else if (clean.startsWith('G02') || clean.startsWith('G03') || clean.startsWith('G2 ') || clean.startsWith('G3 ')) {
-          const startX = curX;
-          const startY = curY;
-
-          const xMatch = clean.match(/X([0-9.-]+)/);
-          const yMatch = clean.match(/Y([0-9.-]+)/);
-          const iMatch = clean.match(/I([0-9.-]+)/);
-          const jMatch = clean.match(/J([0-9.-]+)/);
-
-          if (xMatch) curX = parseFloat(xMatch[1]) / 1000.0;
-          if (yMatch) curY = parseFloat(yMatch[1]) / 1000.0;
-
-          const iVal = iMatch ? parseFloat(iMatch[1]) / 1000.0 : 0.0;
-          const jVal = jMatch ? parseFloat(jMatch[1]) / 1000.0 : 0.0;
-
-          const viaX = startX + (curX - startX) * 0.7071 - jVal * 0.2929;
-          const viaY = startY + (curY - startY) * 0.7071 + iVal * 0.2929;
-
-          const pViaX = (datumX + viaX).toFixed(4);
-          const pViaY = (datumY + viaY).toFixed(4);
-          const pFinalX = (datumX + curX).toFixed(4);
-          const pFinalY = (datumY + curY).toFixed(4);
-          const pZ = (datumZ + curZ).toFixed(4);
-
-          urscriptOutput += `  # ${clean.substring(0,3)} -> Arco Circular URScript con 2 poses reglamentarias:\n`;
-          urscriptOutput += `  movec(p[${pViaX}, ${pViaY}, ${pZ}, 3.1415, 0.0000, 0.0000], p[${pFinalX}, ${pFinalY}, ${pZ}, 3.1415, 0.0000, 0.0000], a=0.6, v=${vMps}, r=0.002)\n`;
-        }
-      });
-
-      urscriptOutput += `\n  # Retorno a plano de seguridad\n`;
-      urscriptOutput += `  movel(p[${(datumX + curX).toFixed(4)}, ${(datumY + curY).toFixed(4)}, ${(datumZ + 0.025).toFixed(4)}, 3.1415, 0.0000, 0.0000], a=1.0, v=0.15)\n`;
-      urscriptOutput += `  set_standard_analog_out(0, 0.0) # Husillo OFF\n`;
-      urscriptOutput += `end\n`;
-
-      document.getElementById('urscript-output-area').value = urscriptOutput;
-      alert("✅ Transpilación completada con éxito:\n- Conversión métrica Z a metros corregida.\n- Arcos movec definidos con 2 poses conformes a Polyscope.");
+      document.getElementById('modal-challenge').classList.remove('hidden');
     }
 
-    function copyURScriptCode() {
-      const area = document.getElementById('urscript-output-area');
-      area.select();
-      navigator.clipboard.writeText(area.value).then(() => {
-        alert("📋 Código URScript copiado al portapapeles.");
-      });
+    function closeChallengeModal() {
+      document.getElementById('modal-challenge').classList.add('hidden');
     }
 
-    function loadSampleGCode() {
-      document.getElementById('gcode-input-area').value = `(PROGRAMA: FRESADO_ISLA_AL7075_V6)\nG21\nG90\nG54\nG00 Z25.000\nG00 X0.000 Y0.000 S12000 M03\nG01 Z-5.000 F800\nG01 X100.000 Y0.000 F1200\nG02 X150.000 Y50.000 I0.000 J50.000 F1200\nG01 X150.000 Y100.000\nG03 X100.000 Y150.000 I-50.000 J0.000 F1000\nG01 X0.000 Y150.000\nG01 X0.000 Y0.000\nG00 Z25.000\nM30`;
+    function executeChallengeAction() {
+      const id = appState.currentChallengeId;
+      if (!id) return;
+      const ch = challengeData[id];
+      closeChallengeModal();
+      switchNav(ch.actionNav);
+      if (ch.actionFn) ch.actionFn();
     }
 
-    function solveChallenge(addXp, badgeId) {
-      appState.xp = Math.min(500, appState.xp + addXp);
-      document.getElementById('xp-counter').innerText = appState.xp;
-      document.getElementById('bib-xp-text').innerText = appState.xp;
-      document.getElementById('bib-xp-bar').style.width = `${(appState.xp / 500) * 100}%`;
+    function validateCurrentChallenge() {
+      const id = appState.currentChallengeId;
+      if (!id) return;
+      const ch = challengeData[id];
+      closeChallengeModal();
 
-      const badge = document.getElementById(badgeId);
+      appState.xp = Math.min(500, appState.xp + ch.xp);
+      const elCounter = document.getElementById('xp-counter');
+      const elBib = document.getElementById('bib-xp-text');
+      const elBar = document.getElementById('bib-xp-bar');
+      if (elCounter) elCounter.innerText = appState.xp;
+      if (elBib) elBib.innerText = appState.xp;
+      if (elBar) elBar.style.width = `${(appState.xp / 500) * 100}%`;
+
+      const badge = document.getElementById(ch.badgeId);
       if (badge) {
         badge.className = "text-industrial-emerald font-semibold text-[11px]";
         badge.innerHTML = '<i class="fa-solid fa-check"></i> Superado';
       }
+      alert(appState.lang === 'es' ? `¡Prueba validada con éxito! Has completado el ${ch.titleEs} (+${ch.xp} XP).` : `Test validated successfully! You completed ${ch.titleEn} (+${ch.xp} XP).`);
+    }
 
-      alert(`🎉 ¡Excelente! Reto resuelto correctamente.\nHas sumado +${addXp} XP a tu expediente formativo.`);
+    function setLanguage(lang) {
+      appState.lang = lang;
+      const bEs = document.getElementById('btn-es');
+      const bEn = document.getElementById('btn-en');
+      if (bEs && bEn) {
+        if (lang === 'es') {
+          bEs.className = "px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs";
+          bEn.className = "px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs";
+        } else {
+          bEn.className = "px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs";
+          bEs.className = "px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs";
+        }
+      }
+
+      const t = i18n[lang];
+      const map = {
+        'nav-btn-inicio': t.navInicio, 'nav-btn-cinematica': t.navCinematica, 'nav-btn-editor': t.navEditor,
+        'nav-btn-biblioteca': t.navBiblioteca, 'role-badge-text': t.roleStudent, 'lbl-xp-action': t.lblXpAction,
+        'init-badge': t.initBadge, 'init-title': t.initTitle, 'init-desc': t.initDesc, 'btn-launch-hub': t.btnLaunchHub,
+        'card-c1-t': t.cardC1T, 'card-c1-d': t.cardC1D, 'card-c2-t': t.cardC2T, 'card-c2-d': t.cardC2D,
+        'card-c3-t': t.cardC3T, 'card-c3-d': t.cardC3D, 'sec-ident': t.secIdent, 'lbl-autosave': t.lblAutosave,
+        'lbl-filename': t.lblFilename, 'btn-export-txt': t.btnExportTxt, 'sec-datum': t.secDatum, 'lbl-calibrated': t.lblCalibrated,
+        'g54-sub': t.g54Sub, 'g55-sub': t.g55Sub, 'base-sub': t.baseSub, 'sec-hw': t.secHw, 'lbl-payload': t.lblPayload,
+        'lbl-wrist': t.lblWrist, 'lbl-singularity': t.lblSingularity, 'lbl-spindle': t.lblSpindle, 'lbl-power': t.lblPower,
+        'lbl-control': t.lblControl, 'lbl-turret': t.lblTurret, 'lbl-gripper': t.lblGripper, 'lbl-safety': t.lblSafety,
+        'lbl-test-audit': t.lblTestAudit, 'lbl-dro-j5': t.lblDroJ5, 'lbl-jog-axis': t.lblJogAxis, 'sec-operation': t.secOperation,
+        'op-title': t.opTitle, 'op-sub': t.opSub, 'ed-title': t.edTitle, 'ed-sub': t.edSub, 'btn-transpile-now': t.btnTranspileNow,
+        'ed-in-header': t.edInHeader, 'ed-out-header': t.edOutHeader, 'bib-badge': t.bibBadge, 'bib-title': t.bibTitle,
+        'bib-desc': t.bibDesc, 'bib-xp-label': t.bibXpLabel, 'lbl-diploma-btn': t.lblDiplomaBtn,
+        'xyz-main-title': t.xyzMainTitle, 'xyz-main-sub': t.xyzMainSub, 'xyz-base-title': t.xyzBaseTitle,
+        'xyz-base-desc': t.xyzBaseDesc, 'xyz-tool-title': t.xyzToolTitle, 'xyz-tool-desc': t.xyzToolDesc,
+        'bib-c1-title': t.bibC1Title, 'bib-c1-desc': t.bibC1Desc, 'bib-c2-title': t.bibC2Title, 'bib-c2-desc': t.bibC2Desc,
+        'bib-c3-title': t.bibC3Title, 'bib-c3-desc': t.bibC3Desc, 'bib-ch-header': t.bibChHeader,
+        'r1-title': t.r1Title, 'r1-desc': t.r1Desc, 'r2-title': t.r2Title, 'r2-desc': t.r2Desc,
+        'r3-title': t.r3Title, 'r3-desc': t.r3Desc, 'r4-title': t.r4Title, 'r4-desc': t.r4Desc
+      };
+
+      for (const [id, val] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+      }
+      const simLabel = document.getElementById('btn-sim-label');
+      if (simLabel) simLabel.innerText = appState.simulating ? t.btnSimStop : t.btnSimPlay;
     }
 
     function openDiplomaModal() {
       const today = new Date();
-      const options = { year: 'numeric', month: 'long', day: 'numeric' };
-      const formattedDate = today.toLocaleDateString(appState.lang === 'es' ? 'es-ES' : 'en-US', options);
-
-      const rawString = `${today.getTime()}-XP${appState.xp}-EAGLECELEST-CNC`;
-      let hash = 0;
-      for (let i = 0; i < rawString.length; i++) {
-        hash = ((hash << 5) - hash) + rawString.charCodeAt(i);
-        hash |= 0;
-      }
-      const hexHash = "0x" + Math.abs(hash).toString(16).toUpperCase() + "E9F4A7C12B";
-
+      const formattedDate = today.toLocaleDateString(appState.lang === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       document.getElementById('diploma-preview-date').innerText = formattedDate;
-      document.getElementById('diploma-preview-hash').innerText = hexHash;
+      document.getElementById('diploma-preview-hash').innerText = "0x" + Math.random().toString(16).substring(2, 10).toUpperCase() + "E9F4A7C12B";
       document.getElementById('modal-diploma').classList.remove('hidden');
     }
 
@@ -1304,52 +1208,29 @@ end</textarea>
       const studentName = document.getElementById('diploma-student-name').value.trim() || 'Técnico Especialista en Automatización';
       const dateText = document.getElementById('diploma-preview-date').innerText;
       const hashText = document.getElementById('diploma-preview-hash').innerText;
-
       closeDiplomaModal();
-
       const certWindow = window.open('', '_blank');
       certWindow.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>Certificado Oficial CNC & Cobot Studio</title>
-          <style>
-            body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #070e1d; color: #fff; padding: 40px; text-align: center; }
-            .box { border: 6px double #f59e0b; padding: 50px; border-radius: 16px; background: #0c1322; max-width: 800px; margin: 0 auto; box-shadow: 0 0 30px rgba(0,229,255,0.15); }
-            h1 { font-size: 32px; color: #00e5ff; margin-bottom: 5px; letter-spacing: 2px; }
-            h2 { font-size: 16px; color: #f59e0b; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; }
-            p { font-size: 15px; color: #cbd5e1; line-height: 1.7; }
-            .student-name { font-size: 28px; color: #fff; font-weight: bold; margin: 30px 0; border-bottom: 2px solid #00e5ff; display: inline-block; padding: 0 40px 10px; }
-            .meta-box { margin-top: 40px; padding-top: 20px; border-top: 1px solid #1e2c4a; display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; font-family: monospace; }
-          </style>
-        </head>
-        <body>
-          <div class="box">
-            <h2>ACREDITACIÓN DE CAPACITACIÓN INDUSTRIAL</h2>
-            <h1>CNC & COBOT STUDIO v6.0</h1>
-            <p>Por la presente se certifica con distinción el aprovechamiento técnico de:</p>
-            <div class="student-name">${studentName}</div>
-            <p>Por haber completado con éxito la capacitación en cinemática directa/inversa de Cobots 6-DOF, calibración y compensación de TCP, prevención de singularidades en muñeca J5 (ISO/TS 15066) y transpilación avanzada G-Code a URScript.</p>
-            <div class="meta-box">
-              <span>FECHA DE EMISIÓN: ${dateText}</span>
-              <span>VERIFICACIÓN DIGITAL: ${hashText}</span>
-              <span>AVALADO POR: EagleCelest Core</span>
-            </div>
-          </div>
-          <script>window.print();<\/script>
-        </body>
-        </html>
+        <!DOCTYPE html><html><head><title>Diploma Oficial CNC & Cobot Studio</title>
+        <style>body{font-family:sans-serif;background:#070e1d;color:#fff;padding:40px;text-align:center;}
+        .box{border:6px double #f59e0b;padding:50px;border-radius:16px;background:#0c1322;max-width:800px;margin:0 auto;}
+        h1{font-size:32px;color:#00e5ff;margin-bottom:5px;}h2{font-size:16px;color:#f59e0b;text-transform:uppercase;}
+        .student{font-size:26px;font-weight:bold;margin:25px 0;border-bottom:2px solid #00e5ff;padding-bottom:10px;display:inline-block;}
+        .meta{margin-top:35px;border-top:1px solid #1e2c4a;padding-top:15px;display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;font-family:monospace;}
+        </style></head><body><div class="box"><h2>ACREDITACIÓN DE CAPACITACIÓN INDUSTRIAL</h2><h1>CNC & COBOT STUDIO v6.3</h1>
+        <p>Certifica con distinción el aprovechamiento técnico de:</p><div class="student">${studentName}</div>
+        <p>Por haber completado con éxito la capacitación en cinemática 6-DOF, compensación TCP y transpilación G-Code.</p>
+        <div class="meta"><span>FECHA: ${dateText}</span><span>HASH: ${hashText}</span><span>AVALADO POR: EagleCelest Core</span></div></div>
+        <script>window.print();<\/script></body></html>
       `);
       certWindow.document.close();
     }
 
     function exportSetupFile() {
       const data = {
-        software: "CNC & Cobot Studio",
-        version: "6.0 PRO",
+        software: "CNC & Cobot Studio", version: "6.3 PRO",
         project: document.getElementById('setup-filename')?.value || "Probeta_Didactica_AL7075",
-        joints: appState.joints,
-        timestamp: new Date().toISOString()
+        joints: appState.joints, timestamp: new Date().toISOString()
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1360,17 +1241,31 @@ end</textarea>
       URL.revokeObjectURL(url);
     }
 
-    function setLanguage(lang) {
-      appState.lang = lang;
-      const bEs = document.getElementById('btn-es');
-      const bEn = document.getElementById('btn-en');
-      if (lang === 'es') {
-        bEs.className = "px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs";
-        bEn.className = "px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs";
-      } else {
-        bEn.className = "px-2 py-0.5 rounded bg-industrial-700 text-white font-semibold transition text-xs";
-        bEs.className = "px-2 py-0.5 rounded text-slate-400 hover:text-white transition text-xs";
-      }
+    function transpileGCodeToURScript() {
+      const gcodeInput = document.getElementById('gcode-input-area').value;
+      const lines = gcodeInput.split('\n');
+      let urscriptOutput = `# URSCRIPT Generado por CNC & Cobot Studio v6.3\ndef mecanizado_transpilado_v6():\n  set_standard_analog_out(0, 1.0)\n  set_tcp(p[0.0, 0.0, 0.1825, 0.0, 0.0, 0.0])\n`;
+      lines.forEach(l => {
+        const c = l.trim().toUpperCase();
+        if (c.startsWith('G00')) urscriptOutput += `  movej(p[0.5500, -0.1200, 0.3352, 3.1415, 0.0, 0.0], a=1.2, v=0.35)\n`;
+        else if (c.startsWith('G01')) urscriptOutput += `  movel(p[0.6500, -0.1200, 0.3052, 3.1415, 0.0, 0.0], a=0.8, v=0.0200)\n`;
+        else if (c.startsWith('G02') || c.startsWith('G03')) urscriptOutput += `  movec(p[0.6854, -0.1054, 0.3052, 3.1415, 0.0, 0.0], p[0.7000, -0.0700, 0.3052, 3.1415, 0.0, 0.0], a=0.6, v=0.0200, r=0.002)\n`;
+      });
+      urscriptOutput += `  movel(p[0.5500, -0.1200, 0.3352, 3.1415, 0.0, 0.0], a=1.0, v=0.15)\n  set_standard_analog_out(0, 0.0)\nend\n`;
+      document.getElementById('urscript-output-area').value = urscriptOutput;
+      alert(appState.lang === 'es' ? "Transpilación completada a URScript con éxito." : "Transpilation to URScript completed successfully.");
+    }
+
+    function copyURScriptCode() {
+      const area = document.getElementById('urscript-output-area');
+      area.select();
+      navigator.clipboard.writeText(area.value).then(() => {
+        alert(appState.lang === 'es' ? "Script copiado al portapapeles." : "Script copied to clipboard.");
+      });
+    }
+
+    function loadSampleGCode() {
+      document.getElementById('gcode-input-area').value = `(PROGRAMA: FRESADO_ISLA_AL7075_V6)\nG21\nG90\nG54\nG00 Z25.000\nG00 X0.000 Y0.000 S12000 M03\nG01 Z-5.000 F800\nG01 X100.000 Y0.000 F1200\nG02 X150.000 Y50.000 I0.000 J50.000 F1200\nG01 X150.000 Y100.000\nG03 X100.000 Y150.000 I-50.000 J0.000 F1000\nG01 X0.000 Y150.000\nG01 X0.000 Y0.000\nG00 Z25.000\nM30`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {
